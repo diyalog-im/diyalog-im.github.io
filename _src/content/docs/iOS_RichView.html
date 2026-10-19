@@ -1,0 +1,53 @@
+<!--meta
+{
+  "title": "RichView Notification Support",
+  "description": "iOS SDK of Diyalog Messaging Platform",
+  "prev": {
+    "href": "/docs/ios_notification_configuration",
+    "label": "Notifications"
+  },
+  "next": {
+    "href": "/docs/ios_video_help",
+    "label": "Starting Video Help"
+  }
+}
+-->
+<h2 id="ios-sdk-of-diyalog-messaging-platform">iOS SDK of Diyalog Messaging Platform<a class="hash" href="#ios-sdk-of-diyalog-messaging-platform" aria-label="Link to this section">#</a></h2><p>Diyalog SDK is used for enabling messaging for your application. It is a multi-platform communication Messaging SDK for mobile and web. It is easy to integrate, save development cost and delight users with a stable, secure and customization messaging.</p><h3 id="richiew-notificaion-support"><strong>Richiew Notificaion Support</strong><a class="hash" href="#richiew-notificaion-support" aria-label="Link to this section">#</a></h3><p>How to add Richview Notification support to your app</p><p>Here is the steps for it.</p><ul><li>Go to project expolrar.</li></ul><p><img alt="Capabilities" src="/assets/images/0-740c1be0cf0101eaa22ba956d6ca2c9d.png"></p><ul><li>Add target -&gt; Select &quot;Notification Content Extension&quot;.</li></ul><p><img alt="Capabilities" src="/assets/images/1-3fa2e75d8a45d07114c35b68f7dac88e.png"></p><ul><li>Give it proper name and press &quot;finish&quot;.</li></ul><p><img alt="Capabilities" src="/assets/images/2-316a0fc9783751ba10f6c00afb414648.png"></p><ul><li>It will ask for activate to scheme so activate it.</li></ul><p><img alt="Capabilities" src="/assets/images/3-3ab0cd37ca8592aa4f2f2271fddb5789.png"></p><ul><li>Add target -&gt; Select &quot;Notification Service Extension&quot;.</li></ul><p><img alt="Capabilities" src="/assets/images/4-4a98fc4fa1ce0a49027d1249d5d6d573.png"></p><ul><li>Give it proper name and press &quot;finish&quot;.</li></ul><p><img alt="Capabilities" src="/assets/images/5-37da5508b009f0be6b3643bad2f0ddc1.png"></p><ul><li>It will ask for activate to scheme so activate it.</li></ul><p><img alt="Capabilities" src="/assets/images/6-c0b6f394b416659e9e5eeaa7921dec01.png"></p><p>Add DiyalogEngine Framework in both Extension</p><p>For that go to project explorar</p><ul><li>Select NotificationContentExtension target</li><li>Go &quot;Linked Frameworks and Libraries&quot;</li><li>Click Add(+) and choose DiyalogEngine.Framework  7.png</li><li>Same Way add for NotificationServiceExtension    8.png</li></ul><h3 id="select-notificationserviceextension"><strong>Select NotificationServiceExtension</strong><a class="hash" href="#select-notificationserviceextension" aria-label="Link to this section">#</a></h3><p>Go to NotificationService.swift and import DiyalogEngine</p><p>Replace this method  </p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -&gt; Void) {
+}</code></pre></div><p>With this method</p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code> override func didReceive(_ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -&gt; Void) {
+        self.contentHandler = contentHandler
+        bestAttemptContent = (request.content.mutableCopy() as? UNMutableNotificationContent)
+
+        if let bestAttemptContent = bestAttemptContent {
+            // Modify the notification content here...
+            bestAttemptContent.title = &quot;\(bestAttemptContent.title) [modified]&quot;
+
+            // Call method to download notification content
+            DiyalogEngine.diyalogInstance().didRecieveNotification(bestAttemptContent, withContentHandler: { (attemptContent) in
+                    contentHandler(bestAttemptContent)
+            })
+
+        }
+    }
+</code></pre></div><h3 id="select-notificationcontentextension"><strong>Select NotificationContentExtension</strong><a class="hash" href="#select-notificationcontentextension" aria-label="Link to this section">#</a></h3><p>Go to NotificationViewController.swift  And</p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>import DiyalogEngine
+
+import AVFoundation</code></pre></div><p>Remove
+<code>@IBOutlet var label: UILabel?  </code></p><p>Replace this method  </p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>func didReceive(_ notification: UNNotification) {
+}</code></pre></div><p>With this method</p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>  func didReceive(_ notification: UNNotification) {
+
+        // Call method to load image view or player view
+        if #available(iOS 10.0, *) {
+            DiyalogEngine.diyalogInstance().didReceive(notification: notification, superView: self.view) { (uiView, avPlayer, avAudioPlayer)  in
+                if avPlayer != nil {
+                    DispatchQueue.main.async {
+                        avPlayer?.play()
+                    }
+                } else if avAudioPlayer != nil {
+                    DispatchQueue.main.async {
+                        avAudioPlayer?.play()
+                    }
+                }
+            }
+        } else {
+            // Fallback on earlier versions
+        }
+    }</code></pre></div>

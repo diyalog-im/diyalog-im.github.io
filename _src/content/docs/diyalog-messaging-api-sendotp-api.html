@@ -1,0 +1,54 @@
+<!--meta
+{
+  "title": "SendOTP API",
+  "description": "If you want to send a one-time password (mobile confirmation code) to your users, you can use this api. Under normal circumstances, you can send OTP to your...",
+  "prev": {
+    "href": "/docs/diyalog-messaging-api-documentmessage",
+    "label": "Document Message"
+  },
+  "next": {
+    "href": "/docs/webhook",
+    "label": "Webhook"
+  }
+}
+-->
+<p>If you want to send a one-time password (mobile confirmation code) to your users, you can use this api.
+Under normal circumstances, you can send OTP to your users using the SendMessage api, but if you use this api,
+otp messages that you send are logged in a separate databases and they can be analused when requested by admin users.</p><p>Another advantage of sending otp messages with this api instead of SendMessage api is in the processing of the otp message
+in the mobile clients. DLG Mobile SDK will process the otp message and fire otp value to main application that use itself.
+By this way, main application can use otp value automatically without need of any intervention by user.</p><p>OTP messages can consist of text, images and buttons.
+If you want you can send otp message that has only text, or text and image or text, buttons or text, image and buttons</p><img alt="" src="/img/otpmessage.png" height="300px"><h2 id="request-uri">Request URI<a class="hash" href="#request-uri" aria-label="Link to this section">#</a></h2><div class="codeblock"><pre class="code" data-lang="js" tabindex="0"><code>https<span class="tk t-operator">:</span><span class="tk t-operator">/</span><span class="tk t-operator">/</span><span class="tk t-operator">&lt;</span><span class="tk t-constant">DIYALOG</span><span class="tk t-operator">-</span><span class="tk t-constant">SERVER</span><span class="tk t-operator">-</span><span class="tk t-constant">API</span><span class="tk t-operator">-</span><span class="tk t-constant">ENDPOINT</span><span class="tk t-operator">&gt;</span><span class="tk t-operator">/</span>v1<span class="tk t-operator">/</span>bots<span class="tk t-operator">/</span>sendmok<span class="tk t-operator">/</span><span class="tk t-operator">&lt;</span><span class="tk t-constant">YOUR</span><span class="tk t-operator">-</span><span class="tk t-constant">BOT</span><span class="tk t-operator">-</span><span class="tk t-constant">ACCESS</span><span class="tk t-operator">-</span><span class="tk t-constant">TOKEN</span><span class="tk t-operator">&gt;</span></code></pre></div><h4 id="example-request">Example Request<a class="hash" href="#example-request" aria-label="Link to this section">#</a></h4><div class="codeblock"><pre class="code" data-lang="powershell" tabindex="0"><code>curl -X POST -H &quot;Content-Type: application/json&quot; -d &#x27;{
+    &quot;customerNo&quot;: &quot;123456789&quot;,
+    &quot;messageId&quot;: &quot;messageId-74&quot;,
+    &quot;mokMessage&quot;: &quot;Your one time password is \&quot;123456\&quot; &quot;,
+    &quot;mokValue&quot;: &quot;33&quot;,
+    &quot;imageUrl&quot; : &quot;https://dlgmessenger.com/otp.jpg&quot;,
+    &quot;txCode&quot;: &quot;LOG2&quot;,
+    &quot;deviceId&quot;: &quot;628FAF5A-B690-4E1A-A0EC-1518A6334F0B&quot;,
+    &quot;buttonsV2&quot; : 
+     [
+             {
+                &quot;type&quot; :&quot;postback&quot;,
+                &quot;title&quot; : &quot;Approve&quot;,
+                &quot;payload&quot; : &quot;123456&quot;,
+                &quot;payloadHidden&quot; : true,
+                &quot;payloadSeenByUser&quot;: &quot;Onaylıyorum&quot;
+            },
+             {
+                &quot;type&quot; :&quot;postback&quot;,
+                &quot;title&quot; : &quot;Dismiss&quot;,
+                &quot;payload&quot; : &quot;cancelled&quot;,
+                &quot;payloadSeenByUser&quot;: &quot;İptal Edildi&quot;
+            }
+        ],
+    &quot;showWithLocation&quot;: false
+}&#x27; &quot;https://&lt;DIYALOG-SERVER-API-ENDPOINT&gt;/v1/bots/sendmok/&lt;YOUR-BOT-ACCESS-TOKEN&gt;&quot;</code></pre></div><h2 id="request-details">Request Details<a class="hash" href="#request-details" aria-label="Link to this section">#</a></h2><div class="table-wrap"><table><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Mandatory</th></tr></thead><tbody><tr><td>customerNo</td><td>String</td><td>It is the customer id that you want to send otp message.</td><td>Yes</td></tr><tr><td>messageId</td><td>String</td><td>It is message id that received from the request of your message. When a button pressed in the Button Template message by user, this id will return to your application with the payload of the button. By this way, you will have an additional data that will help you find which button pressed.</td><td>Yes</td></tr><tr><td>mokMessage</td><td>String</td><td>It is the otp message text.</td><td>Yes</td></tr><tr><td>mokValue</td><td>String</td><td>It is the value of the otp. This property will be used to fire otp value as event to the main mobile application that use DLG mobile SDK.</td><td>Optional</td></tr><tr><td>imageUrl</td><td>String</td><td>If you want to add an image to your otp message, you can give the uri address of your image to this field.</td><td>Optional</td></tr><tr><td>txCode</td><td>String</td><td>This property is helpfull for logging the otp messages according to transaction code that otp send for. This property is only used for analysis.</td><td>Optional</td></tr><tr><td>deviceId</td><td>String</td><td>This property is helpfull for logging the otp messages according to users&#x27;s mobile device id that otp send for. This property is only used for analysis.</td><td>Optional</td></tr><tr><td>buttonsV2</td><td>Array&lt;<a href="#greencoloredtextbuttonv2greencoloredtext">buttonV2</a>&gt;</td><td>You can add buttons like confirm or cancel to your OTP message by this property. With these buttons, the user can automatically receive confirmation to your otp messages.</td><td>Optional</td></tr><tr><td>showWithLocation</td><td>Boolean</td><td>The following field controls whether the OTP message sent to the mobile device is displayed only after the user’s location has been obtained. If this field is not provided or set to false, the OTP message will be displayed without requesting or obtaining the user’s location information. If it is set to true, the user will only be able to view the OTP message content after granting location permission. In this case, the location from which the user reads the message is also captured and transmitted to the system.</td><td>Optional</td></tr></tbody></table></div><p>|</p><h3 id="buttonv2"><span style="color:#42b72a">buttonV2</span><a class="hash" href="#buttonv2" aria-label="Link to this section">#</a></h3><div class="table-wrap"><table><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Mandatory</th></tr></thead><tbody><tr><td>type</td><td>String</td><td>Determines the behavior of the button when the button is pressed. There are two types, &quot;postback&quot; and &quot;web_url&quot;.</td><td>Yes</td></tr><tr><td>title</td><td>String</td><td>Title of the button.</td><td>Yes</td></tr><tr><td>payload</td><td>String</td><td>It is the payload of the button. If button type is <strong>&quot;postback&quot;</strong>,  the value of this property will return to your application via webhook when pressed the button by the user. If button type is <strong>&quot;web_url&quot;</strong>, the value of it should be a valid uri address. Because when pressed the button, this uri will be open in the user&#x27;s device.</td><td>Yes</td></tr><tr><td>payloadHidden</td><td>Boolean</td><td>This property is applicable for postback type of button. If it is set as true, the payload of the button signed with your company&#x27;s secret keys in the user&#x27;s device, return to your application via webhook when user pressed the button.</td><td>Optional</td></tr><tr><td>payloadSeenByUser</td><td>String</td><td>The value of this property will be displayed in the chat screen of the user when pressed the button. If it does not set, the value of the payload will be displayed in the chat screen.</td><td>Optional</td></tr></tbody></table></div><span style="background-color:#da3d5f;border-radius:2px;color:#fff;padding:0.2rem">Important Note :</span><p>When user pressed a button in a message,  the value of the payload property will return to your application via webhook mechanism.</p><p>If the value of the <strong>payloadHidden</strong> is <strong>true</strong>,
+the payload of the button signed with your company&#x27;s secret keys in the user&#x27;s device,
+return to your application via webhook when user pressed the button.
+By this way, you can be sure about the payload return from a valid device.
+Sure, your application can decrypt and validate the signed payload.</p><p>Another critical information is <span style="color:#42b72a">messageId</span> in the <a href="/docs/(#greencoloredtextpayloadgreencoloredtext)%3E">payload</a>  object. It is important, because it is returned to your application together with payload when user pressed the button. By this way, you can determine which button pressed in which messsage.</p><p>Message id will return with payload of the button to your application in the following format.<br>
+&quot;[&lt;messageId&gt;]:&lt;payload&gt;&quot; ( when payloadHidden is false)<br>
+&quot;[&lt;messageId&gt;]:&lt;signed payload&gt;&quot; ( when payloadHidden is true) </p><h2 id="response">Response<a class="hash" href="#response" aria-label="Link to this section">#</a></h2><p>Successful API requests return the json object with the answer code  <strong>http-2XX</strong>.  </p><p>Sample response</p><div class="codeblock"><pre class="code" data-lang="json" tabindex="0"><code><span class="tk t-punctuation">{</span>
+   <span class="tk t-property">&quot;recipient_id&quot;</span><span class="tk t-operator">:</span> <span class="tk t-string">&quot;2074022437&quot;</span><span class="tk t-punctuation">,</span>
+   <span class="tk t-property">&quot;message_id&quot;</span><span class="tk t-operator">:</span> <span class="tk t-string">&quot;-7523925115459309081&quot;</span>
+<span class="tk t-punctuation">}</span></code></pre></div>

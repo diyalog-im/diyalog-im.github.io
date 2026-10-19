@@ -1,0 +1,16 @@
+<!--meta
+{
+  "title": "How to Use Diyalog Web SDK from My AngularJS Web App",
+  "description": "You can find the steps on how to configure Diyalog ReactJs component in Angular application component. Besides you can find example Angular application code that use Diyalog SDK in the diyalog-angular-integration-example",
+  "prev": {
+    "href": "/docs/diyalogWeb_OpenDiyalogSDK",
+    "label": "How to Use Diyalog Web SDK Javascript from My Web App"
+  },
+  "next": {
+    "href": "/docs/diyalogWeb_OpenInIFrame",
+    "label": "How to Use Diyalog Web App in Iframe"
+  }
+}
+-->
+<p>You can find the steps on how to configure Diyalog ReactJs component in Angular application component. Besides you can find example Angular application code that use Diyalog SDK in the <a href="https://github.com/diyalog-im/diyalog-platform/tree/master/diyalog-web-sdk/OpenInDiyalogSDKAngularJSApp/diyalog-angular-integration-example" target="_blank" rel="noopener noreferrer">diyalog-angular-integration-example</a></p><ol><li><p>Create one sample application in angular 5 or you can use existing angular application.</p></li><li><p>Now copy below two script in index.html (root folder)</p></li></ol><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>    &lt;script src=&quot;http://devweb.diyalog.im/app/app_conf.js&quot;&gt;&lt;/script&gt; 
+    &lt;script src=&quot;http://devweb.diyalog.im/app/app.js&quot;&gt;&lt;/script&gt;    </code></pre></div><ol start="3"><li>Also copy below html tag in any component where you want to use reactJs component in angular application.</li></ol><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>    &lt;div id=&quot;diyalog-app&quot; class=&quot;fill&quot;&gt;&lt;/div&gt;</code></pre></div><p>   Above html tag will also work as you described in below image where you have other component in left menu.</p><ol><li>Also you will require to copy &quot;assets&quot; folder(in which you have fonts, images, sound files) at root level where index.html file is present. </li></ol>

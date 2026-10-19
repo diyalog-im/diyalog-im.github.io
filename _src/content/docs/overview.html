@@ -1,0 +1,30 @@
+<!--meta
+{
+  "title": "Diyalog Messaging Platform",
+  "description": "Diyalog is a platform which provides mutual, continuous and secure communication to companies with their customers.",
+  "prev": null,
+  "next": {
+    "href": "/docs/getstarted",
+    "label": "Getting Started"
+  }
+}
+-->
+<p class="doc-lead">DLG is a messaging stack that runs from the app your customer opens to the server your company runs. Add it to your mobile and web applications, or connect your own systems through the API.</p>
+<h2 id="choose-your-starting-point">Choose your starting point<a class="hash" href="#choose-your-starting-point" aria-label="Link to this section">#</a></h2>
+<div class="choose">
+  <a href="/docs/getstarted"><span class="pill">Start</span>Getting Started<span>Pick a client and connect your first user</span></a>
+  <a href="/docs/android_getting_started"><span class="pill">SDK</span>Android<span>Install, styling, notifications</span></a>
+  <a href="/docs/iOS_getting_started"><span class="pill">SDK</span>iOS<span>Install, styling, rich notifications</span></a>
+  <a href="/docs/diyalogWeb_WebSdk"><span class="pill">SDK</span>Web SDK<span>JavaScript, AngularJS, iframe</span></a>
+  <a href="/docs/diyalog-messaging-api-overview"><span class="pill">REST</span>Messaging API<span>Send text, documents, templates, OTP</span></a>
+  <a href="/docs/webhook"><span class="pill">REST</span>Webhooks<span>Get events from Diyalog in your systems</span></a>
+</div>
+<h2 id="send-your-first-message">Send your first message<a class="hash" href="#send-your-first-message" aria-label="Link to this section">#</a></h2>
+<div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code><span class="tk t-comment"># Send a text message with the Messaging API</span>
+<span class="tk t-function">curl</span> -X POST -H <span class="tk t-string">"Content-Type: application/json"</span> -d <span class="tk t-string">'{
+    "recipient": { "appCustomerId": "1231232" },
+    "message": { "messageId": "messageId-1", "text": "Hello world !" }
+  }'</span> \
+  <span class="tk t-string">"https://&lt;DIYALOG-SERVER-API-ENDPOINT&gt;/v1/bots/sendmessage/&lt;YOUR-BOT-ACCESS-TOKEN&gt;"</span></code></pre></div>
+<p class="callout">Quick replies, buttons, documents and OTP use the same endpoint. See the <a href="/docs/diyalog-messaging-api-sendmessage-api">SendMessage API reference</a>.</p>
+<h2 id="overview">Overview<a class="hash" href="#overview" aria-label="Link to this section">#</a></h2><p>Diyalog is a platform which provides mutual, continuous and secure communication to companies with their customers.</p><h2 id="diyalog-is-mutual-because">Diyalog is mutual, because;<a class="hash" href="#diyalog-is-mutual-because" aria-label="Link to this section">#</a></h2><ul><li>It provides two-way messaging infrastructure.</li><li>It provides one-to-one messaging.</li><li>It provides group creation and group messaging</li><li>It provides broadcasting messages to multiple users.</li><li>Messages can be sent to users unless they are not online. Notifications sent to users to inform they have new messages and they can see them whenever they want.</li><li>Messages states can be monitored by the platform. All messages sent, delivered and read status are tracked.</li><li>It has apple and Google push notification support.</li><li>It can send SMS to clients.</li><li>It can send email to client if it is wanted.</li><li>Integration - It provides API and SDK to integrate internal and external systems.</li><li>Bot Library - It has bot library that provides developing autonomous services.</li></ul><h2 id="diyalog-is-countinuous-because">Diyalog is countinuous, because;<a class="hash" href="#diyalog-is-countinuous-because" aria-label="Link to this section">#</a></h2><ul><li>It is fast.</li><li>It has Apple iOS, Android OS client for smart phones and tablets.</li><li>It has web client.</li><li>All messages are sent to all clients of users at the same time. Therefor user can see thier messages on every clients.</li><li>Users can start to communicate from one client (for example mobile device) and finish from other client (for example web client).</li><li>It provides voice calls with webrtc.</li><li>It provides video call with webrtc.</li><li>It supports voice messages.</li><li>It supports photo messages.</li><li>It support video messages.</li><li>It supports files and documents sharing.</li><li>It can store all media and documents on central storages and cloud storages.</li></ul><h2 id="diyalog-is-secure-because">Diyalog is secure, because;<a class="hash" href="#diyalog-is-secure-because" aria-label="Link to this section">#</a></h2><ul><li>It is enterprise infrastructure.</li><li>All parts like application, database and storage servers can be deployed to enterprise&#x27;s infrastructure.</li><li>System is protected by TLS ans AES 256 encryption.</li><li>Every connection is encrypted by unique keys.</li><li>Company and custermer users can configure and coordinate in the platform.</li><li>All messages are stored in the system.</li><li>All messaging can be audited.</li></ul>

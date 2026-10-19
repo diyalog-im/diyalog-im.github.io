@@ -1,0 +1,39 @@
+<!--meta
+{
+  "title": "Call Center Queueing Services",
+  "description": "In order to initiate a call via the Diyalog servers, the API detailed below is expected to be prepared.",
+  "prev": {
+    "href": "/docs/diyalog-required-api-authentication-services",
+    "label": "Authentication Services"
+  },
+  "next": {
+    "href": "/docs/diyalog-required-api-document-management-services",
+    "label": "Document Management Services"
+  }
+}
+-->
+<h2 id="create-interaction">Create Interaction<a class="hash" href="#create-interaction" aria-label="Link to this section">#</a></h2><p>In order to initiate a call via the Diyalog servers, the API detailed below is expected to be prepared.</p><h4 id="request-uri">Request URI<a class="hash" href="#request-uri" aria-label="Link to this section">#</a></h4><div class="codeblock"><pre class="code" data-lang="text" tabindex="0"><code>https://&lt;YOUR-API-ENDPOINT&gt;/CreateInteraction</code></pre></div><h4 id="request-method">Request Method<a class="hash" href="#request-method" aria-label="Link to this section">#</a></h4><p>POST</p><h4 id="request">Request<a class="hash" href="#request" aria-label="Link to this section">#</a></h4><p>Sample Request:</p><div class="codeblock"><pre class="code" data-lang="text" tabindex="0"><code>{
+  &quot;identityNumber&quot; : &quot;&lt;customer id number&gt;&quot;,
+    &quot;customerId&quot; : &quot;&lt;customer No&gt;&quot;,
+    &quot;attachedData&quot; : {
+      &quot;&lt;some-data-name-1&gt;&quot; : &quot;&lt;data-value-1&gt;&quot;,
+      &quot;&lt;some-data-name-2&gt;&quot; : &quot;&lt;data-value-2&gt;&quot;,
+      &quot;&lt;some-data-name-3&gt;&quot; : &quot;&lt;data-value-3&gt;&quot;,
+      ...
+      &quot;&lt;data-name-name-n&gt;&quot; : &quot;&lt;data-value-n&gt;&quot;
+    }
+}</code></pre></div><p>`</p><p>Details of the fields in the above request are given below.</p><div class="table-wrap"><table><thead><tr><th>Field Name</th><th>Type</th><th>Definition</th></tr></thead><tbody><tr><td>identityNumber</td><td>String</td><td>In this field, the national id number of the customer whose call will be initiated will be transmitted to the service.</td></tr><tr><td>customerId</td><td>String</td><td>In this field, the number of the customer whose call will be initiated will be transmitted to the service.</td></tr><tr><td>attachedData</td><td>JsonObject</td><td>In this field, a json object containing a string key and value pairs containing the information that the developers want to transmit via the mobile client will be transmitted.</td></tr></tbody></table></div><p>When the main mobile application wants to initiate a call and send some specific information to the call via the Diyalog Mobile SDK, it will be able to use the attachedData field. This attachedData will be completely transparent for Diyalog and Diyalog will pass this information to the call queue initiation API. The call queue API will be able to receive this information about the call and transfer the desired routing and information to the call based on this information.</p><p>Let’s say you want to send customers to different queues depending on the type of request. You can use the attachedData field to include any custom parameters you need. These are simple key-value pairs that your mobile app sends to the Dialog server via the Dialog SDK. Dialog doesn’t change the data—it just forwards it to the service that creates the interaction. From there, your service can check these parameters and decide which queue the customer should go to. The format of attachedData is totally up to you, so you can design it to fit your specific use case.</p><div class="codeblock"><pre class="code" data-lang="text" tabindex="0"><code>{
+  &quot;identityNumber&quot; : &quot;12345678901&quot;,
+    &quot;customerId&quot; : &quot;221122121&quot;,
+    &quot;attachedData&quot; : {
+      &quot;TRX&quot; : &quot;CustomerOnboarding&quot;,
+      &quot;ProcessType&quot; : &quot;VideoCall&quot;,
+      &quot;CustomerPhoneNo&quot; : &quot;654321&quot;
+    }
+}</code></pre></div><h4 id="response">Response<a class="hash" href="#response" aria-label="Link to this section">#</a></h4><div class="codeblock"><pre class="code" data-lang="text" tabindex="0"><code>{
+    &quot;success&quot; : true,
+    &quot;errorMessage&quot; : null,
+    &quot;result&quot; : {
+        &quot;interactionId&quot; = &quot;2121212121212&quot;
+    }
+}</code></pre></div><p>Details of the fields in the response above are given below.</p><div class="table-wrap"><table><thead><tr><th>Field Name</th><th>Type</th><th>Definition</th></tr></thead><tbody><tr><td>success</td><td>Boolean</td><td>Gives information about whether the interaction was created successfully. It is expected to return true or false.</td></tr><tr><td>errorMessage</td><td>Option[String]</td><td>If the interaction creation fails, the error-related detailed message is returned in this field. It is a string value. If the interaction is successful, there is no need to return this field.</td></tr><tr><td>result</td><td>Object</td><td>A json object containing the intreactionId information is expected to be returned.</td></tr></tbody></table></div><h3 id="delete-interaction">Delete Interaction<a class="hash" href="#delete-interaction" aria-label="Link to this section">#</a></h3><p>With this API, if the call is not received by any agent while the customer is waiting and the customer cancels the wait, the created interaction is expected to be canceled. In this case, if the created interaction has not been forwarded to the agent, it will be deleted and should not be forwarded to any agent.</p><h4 id="request-uri-1">Request URI<a class="hash" href="#request-uri-1" aria-label="Link to this section">#</a></h4><div class="codeblock"><pre class="code" data-lang="text" tabindex="0"><code>https://&lt;YOUR-API-ENDPOINT&gt;/&lt;interactionId&gt;</code></pre></div><h4 id="request-method-1">Request Method<a class="hash" href="#request-method-1" aria-label="Link to this section">#</a></h4><p>DELETE</p><p>To delete a call, the interactionId of the interaction you want to delete will be added to your API service URL and a request will be sent using the REST DELETE method.</p>

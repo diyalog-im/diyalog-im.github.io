@@ -1,0 +1,48 @@
+<!--meta
+{
+  "title": "Quick Replies Template",
+  "description": "Quick replies provide a way to present a set of up to 11 buttons in-conversation that contain a title and optional image, and appear prominently above the...",
+  "prev": {
+    "href": "/docs/diyalog-messaging-api-textmessage",
+    "label": "Text Message"
+  },
+  "next": {
+    "href": "/docs/diyalog-messaging-api-generictemplate",
+    "label": "Generic Template Message"
+  }
+}
+-->
+<p>Quick replies provide a way to present a set of up to 11 buttons in-conversation that contain a title and optional image, and appear prominently above the composer.</p><img alt="" src="/img/messagingAPI/quickreply.png" height="120px"><h2 id="request-uri">Request URI<a class="hash" href="#request-uri" aria-label="Link to this section">#</a></h2><div class="codeblock"><pre class="code" data-lang="text" tabindex="0"><code>https://&lt;DIYALOG-SERVER-API-ENDPOINT&gt;/v1/bots/sendmessage/&lt;YOUR-BOT-ACCESS-TOKEN&gt;</code></pre></div><h4 id="example-request">Example Request<a class="hash" href="#example-request" aria-label="Link to this section">#</a></h4><div class="codeblock"><pre class="code" data-lang="powershell" tabindex="0"><code>curl -X POST -H &quot;Content-Type: application/json&quot; -d &#x27;{
+    &quot;recipient&quot;: {
+     &quot;appCustomerId&quot;: &quot;1231232&quot;
+    },
+    &quot;message&quot;: {
+        &quot;messageId&quot;: &quot;messageId-1&quot;,
+        &quot;text&quot; : &quot;Do you want to continue?&quot;,
+        &quot;quickReplies&quot; : [],
+        &quot;quickRepliesV2&quot; : [
+            {
+                &quot;contentType&quot; : &quot;text&quot;,
+                &quot;title&quot; : &quot;Yes&quot;,
+                &quot;payload&quot; : &quot;yes&quot;,
+                &quot;payloadHidden&quot; : false,
+                &quot;payloadSeenByUser&quot; :&quot;Yes I want to contunue&quot;,
+                &quot;imageUrl&quot; : &quot;https://diyalog.im/app/testmessage/testimages/quickreplytemplate-yes.png&quot;
+            },
+            {
+                &quot;contentType&quot; : &quot;text&quot;,
+                &quot;title&quot; : &quot;Yes&quot;,
+                &quot;payload&quot; : &quot;yes&quot;,
+                &quot;payloadHidden&quot; : false,
+                &quot;payloadSeenByUser&quot; :&quot;No I dont&quot;,
+                &quot;imageUrl&quot; : &quot;https://diyalog.im/app/testmessage/testimages/quickreplytemplate-no.png&quot;
+            }
+        ]
+    }
+}&#x27; &quot;https://&lt;DIYALOG-SERVER-API-ENDPOINT&gt;/v1/bots/sendmessage/&lt;YOUR-BOT-ACCESS-TOKEN&gt;&quot;</code></pre></div><h2 id="request-details">Request Details<a class="hash" href="#request-details" aria-label="Link to this section">#</a></h2><h3 id="recipient"><span style="color:#42b72a">recipient</span><a class="hash" href="#recipient" aria-label="Link to this section">#</a></h3><p>You can pass the user information you want to send the message to api in the <span style="color:#42b72a">recipient</span> object.</p><div class="table-wrap"><table><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Mandatory</th></tr></thead><tbody><tr><td><span style="color:#42b72a">appCustomerId</span></td><td>String</td><td>Customer id in your system</td><td>Optional</td></tr><tr><td><span style="color:#42b72a">appStaffId</span></td><td>String</td><td>Your staff id.</td><td>Optional</td></tr><tr><td><span style="color:#42b72a">id</span></td><td>String</td><td>Unique DLG user id.</td><td>Optional</td></tr></tbody></table></div><p>You can pass the the user information that will receive your message with this object.
+Your request should only have one of the properties that <span style="color:#42b72a">appCustomerId</span>, <span style="color:#42b72a">appStaffId</span> or <span style="color:#42b72a">id</span>.</p><p>There are two unique id for a single user in the DLG platform One of them is DLG user id.
+This id is created randomly when user registering to the system.
+Besides of this id,  according to the user type, one of the customer id or staff id are stored for the user in DLG.</p><p>As a result, you can use one of the customer id or staff id and DLG id in order to send message.</p><p>If you know the DLG user id, you can use it for customor or staff.</p><p>Using customer id and staff id is more applicable than using DLG user id. Because if you want to use DLG id, you should store all DLG user ids in your system.</p><h3 id="message"><span style="color:#42b72a">message</span><a class="hash" href="#message" aria-label="Link to this section">#</a></h3><div class="table-wrap"><table><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Mandatory</th></tr></thead><tbody><tr><td>messageId</td><td>String</td><td>This is a unique id of your message. You should create it in your system and send it to api. If you don&#x27;t create and sent it to api DLG will create it for you and send it to you in the response of your request. DLG platfrom will feed the events of the messages to your system by this id. You can use it to differenciate events by this id. Therefore, this id is important for following all events of your message by your system.</td><td>Optional</td></tr><tr><td>text</td><td>String</td><td>Text that will send to your user.</td><td>Yes</td></tr><tr><td>quickReplies</td><td>Array&lt;<a href="#greencoloredtextquickreplygreencoloredtext">quickReply</a>&gt;</td><td>This field is the old version, but since it is mandatory, it should be added to all requests as empty array like <strong>&quot;quickReplies&quot;: []</strong> .</td><td>Yes</td></tr><tr><td>quickRepliesV2</td><td>Array&lt;<a href="#greencoloredtextquickreplyv2greencoloredtext">quickReplyV2</a>&gt;</td><td>The array of quick reply buttons. You should add <a href="#greencoloredtextquickreplyv2greencoloredtext">quickReplyV2</a> object for each quick reply button that you want to add.</td><td>Yes</td></tr></tbody></table></div><h3 id="quickreply"><span style="color:#42b72a">quickReply</span><a class="hash" href="#quickreply" aria-label="Link to this section">#</a></h3><p>This is the old version of the quick reply button object. It has to be set as empty array (<strong>&quot;quickReplies&quot; : []</strong>). </p><h3 id="quickreplyv2"><span style="color:#42b72a">quickReplyV2</span><a class="hash" href="#quickreplyv2" aria-label="Link to this section">#</a></h3><p>This is the new version of quick reply button object. It defines the quick reply button properties and behavior. </p><div class="table-wrap"><table><thead><tr><th>Property</th><th>Type</th><th>Description</th><th>Mandatory</th></tr></thead><tbody><tr><td>contentType</td><td>String</td><td>This property should be set as <strong>&quot;text&quot;</strong>.</td><td>Yes</td></tr><tr><td>title</td><td>String</td><td>It is the title of the button.</td><td>Yes</td></tr><tr><td>payload</td><td>String</td><td>The value of this property will turn bact to your application when pressed this button by user.</td><td>Yes</td></tr><tr><td>payloadHidden</td><td>Boolean</td><td>The value of this field can be <strong>true</strong> or <strong>false</strong>. The default value of it is false. If it set as true, value of the payload will be signed in the user&#x27;s mobile device by the key of your company before turn back to you. By this way you can be sure about the valid user pressed the button. For checking the signed payload is true or not, you should know the keys that used in signing payload in the mobile device.</td><td>Optional</td></tr><tr><td>payloadSeenByUser</td><td>String</td><td>The value of this property will be displayed in the chat screen of the user when pressed the button. If it does not set, the value of the payload will be displayed in the chat screen.</td><td>Optional</td></tr><tr><td>imageUrl</td><td>String</td><td>You can set icon image to the button by setting this property. You can set uri address of the button of the icon to it.</td><td>Optional</td></tr></tbody></table></div><h2 id="response">Response<a class="hash" href="#response" aria-label="Link to this section">#</a></h2><p>Successful API requests return the json object with the answer code  <strong>http-2XX</strong>.  </p><p>Sample response</p><div class="codeblock"><pre class="code" data-lang="json" tabindex="0"><code><span class="tk t-punctuation">{</span>
+   <span class="tk t-property">&quot;recipient_id&quot;</span><span class="tk t-operator">:</span> <span class="tk t-string">&quot;2074022437&quot;</span><span class="tk t-punctuation">,</span>
+   <span class="tk t-property">&quot;message_id&quot;</span><span class="tk t-operator">:</span> <span class="tk t-string">&quot;-7523925115459309081&quot;</span>
+<span class="tk t-punctuation">}</span></code></pre></div>

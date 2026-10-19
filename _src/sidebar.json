@@ -1,0 +1,321 @@
+[
+  {
+    "heading": "Getting started",
+    "items": [
+      {
+        "label": "Overview",
+        "href": "/docs/overview"
+      },
+      {
+        "label": "Getting Started",
+        "href": "/docs/getstarted"
+      }
+    ]
+  },
+  {
+    "heading": "Clients",
+    "items": [
+      {
+        "label": "Android",
+        "items": [
+          {
+            "label": "How to use Diyalog",
+            "href": "/docs/android_getting_started"
+          },
+          {
+            "label": "Configuration",
+            "href": "/docs/android_configuration"
+          },
+          {
+            "label": "Styling",
+            "href": "/docs/android_style"
+          },
+          {
+            "label": "Notifications",
+            "href": "/docs/android_notification_configuration"
+          },
+          {
+            "label": "Use Cases",
+            "items": [
+              {
+                "label": "Video Help",
+                "href": "/docs/android_video_help"
+              },
+              {
+                "label": "Online Help",
+                "href": "/docs/android_online_help"
+              }
+            ]
+          },
+          {
+            "label": "Token Base Authentication",
+            "href": "/docs/android_tokenBaseAuth"
+          }
+        ]
+      },
+      {
+        "label": "iOS",
+        "items": [
+          {
+            "label": "How to use Diyalog",
+            "href": "/docs/iOS_getting_started"
+          },
+          {
+            "label": "Configuration",
+            "href": "/docs/ios_configuration"
+          },
+          {
+            "label": "Styling",
+            "href": "/docs/iOS_style"
+          },
+          {
+            "label": "Notifications",
+            "href": "/docs/ios_notification_configuration"
+          },
+          {
+            "label": "RichView Notification Support",
+            "href": "/docs/iOS_RichView"
+          },
+          {
+            "label": "Use Cases",
+            "items": [
+              {
+                "label": "Video Help",
+                "href": "/docs/ios_video_help"
+              },
+              {
+                "label": "Online Help",
+                "href": "/docs/ios_online_help"
+              }
+            ]
+          },
+          {
+            "label": "Token-Based Authentication",
+            "href": "/docs/iOS_TokenBaseAuthentication"
+          }
+        ]
+      },
+      {
+        "label": "Cordova plugin",
+        "items": [
+          {
+            "label": "How to add Cordova plugin",
+            "href": "/docs/cordova_HowToUseCordova"
+          },
+          {
+            "label": "How to create Cordova plugin",
+            "href": "/docs/cordova_CreatePlugin"
+          },
+          {
+            "label": "How to create ionic project",
+            "href": "/docs/cordova_CreateIonicProject"
+          }
+        ]
+      },
+      {
+        "label": "Web SDK",
+        "items": [
+          {
+            "label": "How to use WEB SDK",
+            "href": "/docs/diyalogWeb_WebSdk"
+          },
+          {
+            "label": "Use Web SDK Javascript from My Web App",
+            "href": "/docs/diyalogWeb_OpenDiyalogSDK"
+          },
+          {
+            "label": "Use Web SDK from AngularJS Web App",
+            "href": "/docs/diyalogWeb_OpenInDiyalogSDKAngularJSApp"
+          },
+          {
+            "label": "How to Use Diyalog Web App in Iframe",
+            "href": "/docs/diyalogWeb_OpenInIFrame"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "heading": "API reference",
+    "items": [
+      {
+        "label": "Authentication",
+        "href": "/docs/diyalog-api-authentication"
+      },
+      {
+        "label": "Messaging API",
+        "items": [
+          {
+            "label": "Overview",
+            "href": "/docs/diyalog-messaging-api-overview"
+          },
+          {
+            "label": "SendMessage API",
+            "href": "/docs/diyalog-messaging-api-sendmessage-api"
+          },
+          {
+            "label": "Templates",
+            "items": [
+              {
+                "label": "Text Message",
+                "href": "/docs/diyalog-messaging-api-textmessage"
+              },
+              {
+                "label": "Quick Replies Template",
+                "href": "/docs/diyalog-messaging-api-quickreplies"
+              },
+              {
+                "label": "Generic Template",
+                "href": "/docs/diyalog-messaging-api-generictemplate"
+              },
+              {
+                "label": "Button Template",
+                "href": "/docs/diyalog-messaging-api-buttontemplate"
+              },
+              {
+                "label": "Trigger App Message",
+                "href": "/docs/diyalog-messaging-api-triggerappmessage"
+              },
+              {
+                "label": "Document Message",
+                "href": "/docs/diyalog-messaging-api-documentmessage"
+              }
+            ]
+          },
+          {
+            "label": "SendOTP API",
+            "href": "/docs/diyalog-messaging-api-sendotp-api"
+          },
+          {
+            "label": "Webhooks",
+            "href": "/docs/webhook"
+          }
+        ]
+      },
+      {
+        "label": "Application API",
+        "items": [
+          {
+            "label": "Overview",
+            "href": "/docs/diyalog-application-api-overview"
+          },
+          {
+            "label": "APIs",
+            "items": [
+              {
+                "label": "gettransactionhashforonlinehelp",
+                "href": "/docs/diyalog-application-api-gettransactionhashforonlinehelp"
+              },
+              {
+                "label": "interactionisnotdelivered",
+                "href": "/docs/diyalog-application-api-interactionisnotdelivered"
+              },
+              {
+                "label": "finishonlinehelp",
+                "href": "/docs/diyalog-application-api-finishonlinehelp"
+              },
+              {
+                "label": "iscustomerinonlinehelp",
+                "href": "/docs/diyalog-application-api-iscustomerinonlinehelp"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Reporting API",
+        "items": [
+          {
+            "label": "Overview",
+            "href": "/docs/diyalog-reporting-api-overview"
+          },
+          {
+            "label": "APIs",
+            "items": [
+              {
+                "label": "getonlinehelplist",
+                "href": "/docs/diyalog-reporting-api-getonlinehelplist"
+              },
+              {
+                "label": "getcalllist",
+                "href": "/docs/diyalog-reporting-api-getcalllist"
+              },
+              {
+                "label": "getstaffmessaginglist",
+                "href": "/docs/diyalog-reporting-api-getstaffmessaginglist"
+              },
+              {
+                "label": "getcustomermessaginglist",
+                "href": "/docs/diyalog-reporting-api-getcustomermessaginglist"
+              },
+              {
+                "label": "getmessagingdetail",
+                "href": "/docs/diyalog-reporting-api-getmessagingdetail"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "SimplePush API",
+        "items": [
+          {
+            "label": "Overview",
+            "href": "/docs/diyalog-simplepush-api-overview"
+          },
+          {
+            "label": "APIs",
+            "items": [
+              {
+                "label": "sendpush",
+                "href": "/docs/diyalog-simplepush-api-sendpush"
+              },
+              {
+                "label": "notificationstatus",
+                "href": "/docs/diyalog-simplepush-api-notificationstatus"
+              },
+              {
+                "label": "notificationstatusofuser",
+                "href": "/docs/diyalog-simplepush-api-notificationstatusofuser"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Required API",
+        "items": [
+          {
+            "label": "Overview",
+            "href": "/docs/diyalog-required-api-reference-overview"
+          },
+          {
+            "label": "Authentication Services",
+            "href": "/docs/diyalog-required-api-authentication-services"
+          },
+          {
+            "label": "Call Center Queueing Services",
+            "href": "/docs/diyalog-required-api-queuing-services"
+          },
+          {
+            "label": "Document Management Services",
+            "href": "/docs/diyalog-required-api-document-management-services"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "heading": "More",
+    "items": [
+      {
+        "label": "Rancher 1.6 Operations",
+        "href": "/docs/ops_rancher_restart"
+      },
+      {
+        "label": "Privacy and Terms",
+        "href": "/docs/privacy"
+      }
+    ]
+  }
+]

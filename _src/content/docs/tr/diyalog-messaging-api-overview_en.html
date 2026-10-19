@@ -1,0 +1,17 @@
+<!--meta
+{
+  "title": "Overview",
+  "description": "Diyalog Messenger Platform(DLG Platfromu) ile kullanıcılarınıza metin, ses, görüntü, video ve dosya gibi birçok içerik türü iletebilirsiniz.",
+  "prev": null,
+  "next": null
+}
+-->
+<p>Diyalog Messenger Platform(DLG Platfromu) ile kullanıcılarınıza metin, ses, görüntü, video ve dosya gibi birçok içerik türü iletebilirsiniz.</p><p>Platformda önceden tanımlanmış bazı mesaj şablonları da vardır.
+Bu yapılandırılmış mesajları, kullanıcılarınıza iyi bir kullanıcı deneyimi için gönderebilirsiniz.</p><h5 id="desteklenen-mesaj-türleri">Desteklenen Mesaj Türleri<a class="hash" href="#desteklenen-mesaj-türleri" aria-label="Link to this section">#</a></h5><ul><li>Metin</li><li>Medya (resim, ses, görüntü, videove dosya)</li><li>Generic Template</li><li>Button Template</li><li>Quick Reply Template</li><li>Tek Seferlik Şifre (OTP-MOK)</li></ul><p>Bu mesaj türlerini <a href="/docs/tr/diyalog-messaging-api-sendmessage-api">SendMesssage</a> ve <a href="/docs/tr/diyalog-messaging-api-sendotp-api">SendOTP</a> apileri
+aracılığı ile kullanıcılarınıza iletebilirsiniz.</p><p>İlettiğiniz mesajların gönderilme, iletilme, okunma gibi sonuçlarını ayrıca müşterilerinizde size
+iletilen cevapları örneğin seçimli bir mesaj gönderdiğinizde kullanıcınızın hangi seçeneği seçtiği bilgisi gibi
+durumları DLG Sdk uygulamalarınızı beslemektedir. </p><p>DLG platformu, sisteminizdeki her türlü durumu ve olayı besleme yeteneğine sahiptir.
+Bunu yapmak için, uygulamanızda POST metodunu destekleyen bir http api sağlamalısınız.
+Platform, http api&#x27;nizi otomatik olarak çağırarak durum ve olayları sisteminize besleyecektir.</p><p>Detaylı bilgileri <a href="/docs/tr/webhook">webhook</a> dokümanında bulabilirsiniz.</p><p>DLG platfrom api&#x27;lerini kullanabilmek ve ilettiğiniz mesajların durumlarını alabilmek için yapılası gereken birkaç konfigürasyon işi vardır. Bunları şu şekilde sıralayabiliriz :</p><ul><li>DLG admin kullanıcısı bir bot kullanıcısı oluşturmalı ve bunun token bilgilerini sizinle paylaşmalıdır.
+Mesajlaşma API&#x27;sini çağırmak için bu token&#x27;a ihtiyacınız olacaktır. Aksi takdirde mesaj gönderemezsiniz.</li><li>Eğer bot üzerinden gönderdiğiniz mesajların durum bilgilerinin uygulamanıza beslenmesini istiyorsanız uygulamanızda POST isteklerini dinleyen
+bir http api açmalısınız.</li><li>Mesaj durum bilgilerinin iletilmesi için açtığınız bu http servis adresinin DLG platform yöneticisi tarafından platfrom konfigürasyonuna eklenmesi gerekmektedir.  </li></ul>

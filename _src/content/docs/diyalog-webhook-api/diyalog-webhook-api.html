@@ -1,0 +1,45 @@
+<!--meta
+{
+  "title": "Diyalog-Integration-With-Domain",
+  "description": "APIs that should be implemented on Enterprise Applications",
+  "prev": null,
+  "next": null
+}
+-->
+<p>###APIs that should be implemented on Enterprise Applications</p><p><strong>/checkauthtoken</strong></p><blockquote><p>This rest api will check Diyalog Server&#x27;s token of user. </p><p>#####BaseUrl</p><div class="codeblock"><pre class="code" data-lang="text" tabindex="0"><code>`https://domain.token.validation.server/v1/`</code></pre></div><p><strong>/checkauthtoken parameters and JSON fields</strong></p><p>The following parameters are send to enterprise token server in JSON format by POST method by Diyalog server. </p><div class="table-wrap"><table><thead><tr><th align="left">Name</th><th align="left">Type</th><th align="left">Description</th><th align="left">Required</th></tr></thead><tbody><tr><td align="left"><strong>deviceId</strong></td><td align="left">String</td><td align="left">Enterprise device ID</td><td align="left">yes</td></tr><tr><td align="left"><strong>dlgToken</strong></td><td align="left">String</td><td align="left">Token that created for DiyalogSDK</td><td align="left">yes</td></tr><tr><td align="left"><strong>customerNo</strong></td><td align="left">String</td><td align="left">Enterprise customer no</td><td align="left">yes</td></tr></tbody></table></div></blockquote><blockquote><p>POST Request Sample</p><div class="codeblock"><pre class="code" data-lang="text" tabindex="0"><code> POST https://domain.token.validation.server/v1/checkauthtoken
+ Headers :
+ Auth-Token : THIS_IS_YOUR_API_TOKEN_FOR_DLG_SERVER_AUTHORISATION
+ Content-Type: application/json
+ POST body:
+ {
+    &quot;deviceId&quot;:&quot;123456789aacaaca&quot;,
+    &quot;dlgToken&quot;:&quot;2121sasasrwsdssfdrsdaasdasdadasdasdasdasd&quot;,
+    &quot;customerNo&quot;:&quot;1234567&quot;
+ }</code></pre></div></blockquote><blockquote><p>POST Response</p><p>Response will be text format. Possible values are :</p><div class="codeblock"><pre class="code" data-lang="text" tabindex="0"><code>    Validated
+    ExpiredCode
+    InvalidCode
+    InvalidHash
+    InternalError</code></pre></div></blockquote><p><strong>/updatemokstatus</strong></p><blockquote><p>This rest api will update status of MOK Push on Security server</p><p>#####BaseUrl</p><div class="codeblock"><pre class="code" data-lang="text" tabindex="0"><code>`https://domain.token.validation.server/v1/`</code></pre></div><p><strong>/updatemokstatus parameters and JSON fields</strong></p><p>The following parameters are send to enterprise server in JSON format by POST method by Diyalog server. </p><div class="table-wrap"><table><thead><tr><th align="left">Name</th><th align="left">Type</th><th align="left">Description</th><th align="left">Required</th></tr></thead><tbody><tr><td align="left"><strong>messageId</strong></td><td align="left">String</td><td align="left">This field is unique push message id which is created by enterprise server.</td><td align="left">yes</td></tr><tr><td align="left"><strong>status</strong></td><td align="left">String</td><td align="left">It is status of the push message (Approved,Cancelled,SentToUser,ReceivedByUser,ReadByUser)</td><td align="left">yes</td></tr><tr><td align="left"><strong>customerNo</strong></td><td align="left">String</td><td align="left">it is customer number that push message is sent</td><td align="left">yes</td></tr><tr><td align="left"><strong>secretData</strong></td><td align="left">String</td><td align="left">This is used for MOK message. It is MOK data that signed by user device&#x27;s private key</td><td align="left">yes</td></tr></tbody></table></div></blockquote><blockquote><p>Possible values of <strong>status</strong> field are :</p><div class="table-wrap"><table><thead><tr><th align="left">Statuses</th><th align="left">Description</th></tr></thead><tbody><tr><td align="left">Approved</td><td align="left">User pressed approved button or auto approved if user&#x27;s application is active for seeamless integration.</td></tr><tr><td align="left">Cancelled</td><td align="left">If user pressed cancel button of the push message</td></tr><tr><td align="left">SentToUser</td><td align="left">If push message send to push provider (Apple APNS or Google FireBase server). In this status, push may not be received by user.</td></tr><tr><td align="left">ReceivedByUser</td><td align="left">If push message is delivered to user&#x27;s phone exactly.</td></tr><tr><td align="left">ReadByUser</td><td align="left">User open push message in the application and read it.</td></tr><tr><td align="left">Timeout</td><td align="left">If push is not sent or received to user in a interval, status will updated as timeout.</td></tr></tbody></table></div></blockquote><blockquote><p>POST Request Sample</p><div class="codeblock"><pre class="code" data-lang="text" tabindex="0"><code> POST https://domain.token.validation.server/v1/updatemokstatus
+ Headers :
+ Auth-Token : THIS_IS_YOUR_API_TOKEN_FOR_DLG_SERVER_AUTHORISATION
+ Content-Type: application/json
+ POST body:
+ {
+    &quot;messageId&quot;:&quot;123456789aacaaca&quot;,
+    &quot;status&quot;:&quot;ReceivedByUser&quot;,
+    &quot;customerNo&quot;:&quot;1234567&quot;,
+    &quot;secretData&quot;: &quot;&quot;,
+ }
+
+ 
+ POST https://domain.token.validation.server/v1/updatemokstatus
+ Headers :
+ Auth-Token : THIS_IS_YOUR_API_TOKEN_FOR_DLG_SERVER_AUTHORISATION
+ Content-Type: application/json
+ POST body:
+ {
+    &quot;messageId&quot;:&quot;123456789aacaaca&quot;,
+    &quot;status&quot;:&quot;Approved&quot;,
+    &quot;customerNo&quot;:&quot;1234567&quot;,
+    &quot;secretData&quot;: &quot;ababccff12a412212121542121212121&quot;,
+ }</code></pre></div></blockquote><blockquote><p>POST Response</p><p>Response will be text format. Possible values are :</p><div class="codeblock"><pre class="code" data-lang="text" tabindex="0"><code>    OK</code></pre></div></blockquote><p>###APIs that should be implemented on Enterprise Applications</p>

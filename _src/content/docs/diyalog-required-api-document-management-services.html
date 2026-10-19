@@ -1,0 +1,36 @@
+<!--meta
+{
+  "title": "Document Management Services",
+  "description": "You can save files sent from customers, screenshots taken, etc. via Diyalog to your institution's document management system. For this, if a rest API is...",
+  "prev": {
+    "href": "/docs/diyalog-required-api-queuing-services",
+    "label": "Call Center Queueing Services"
+  },
+  "next": {
+    "href": "/docs/diyalog-api-authentication",
+    "label": "Authentication"
+  }
+}
+-->
+<p>You can save files sent from customers, screenshots taken, etc. via Diyalog to your institution&#x27;s document management system. For this, if a rest API is provided as detailed below, the Diyalog system will be able to integrate automatically with this system. </p><p>In addition, if you already have an API for integration into your document management system, a development can be made and integrated into the Diyalog system to integrate with this platform via Diyalog. For this, it will be sufficient to share the API details with the Diyalog technical team.</p><h3 id="create-document-api">Create Document (API)<a class="hash" href="#create-document-api" aria-label="Link to this section">#</a></h3><p>For saving documents to your system, the followinf rest api service is expected to be implemented and openned to us in your system. </p><h4 id="request-uri">Request URI<a class="hash" href="#request-uri" aria-label="Link to this section">#</a></h4><div class="codeblock"><pre class="code" data-lang="text" tabindex="0"><code>https://&lt;YOUR-API-ENDPOINT&gt;/CreateDocument</code></pre></div><h4 id="request-method">Request Method<a class="hash" href="#request-method" aria-label="Link to this section">#</a></h4><p>POST</p><h4 id="request">Request<a class="hash" href="#request" aria-label="Link to this section">#</a></h4><p>Sample Request</p><div class="codeblock"><pre class="code" data-lang="text" tabindex="0"><code>{
+  &quot;userId&quot; : &quot;&lt;enterprise user id that will save the document&gt;&quot;,
+  &quot;fileName&quot; : &quot;&lt;file name to be saved&gt;&quot;,
+  &quot;fileType&quot; : &quot;&lt;file type (file extension) to be saved&gt;&quot;,
+  &quot;fileDescription&quot; : &quot;&lt;Description about document to be saved&gt;&quot;
+  &quot;base64FileContent&quot; : &quot;&lt;content of the file as base64 encoded&gt;&quot;,
+  &quot;dmsFolderName&quot; : &quot;&lt;Folder name that file will be saved to in your document managent system.&gt;&quot;,
+  &quot;documentFields&quot; : [
+    {
+      &quot;some field 1&quot; : &quot;meta data value 1&quot; 
+    },
+    {
+      &quot;some metadata 2&quot; : &quot;meta data value 2&quot;
+    },
+    ...
+  ]
+}</code></pre></div><p>`
+Details of the fields in the above request are given below.</p><div class="table-wrap"><table><thead><tr><th>Field Name</th><th>Type</th><th>Definition</th></tr></thead><tbody><tr><td>userId</td><td>String</td><td>enterprise user id that will save the document</td></tr><tr><td>fileName</td><td>String</td><td>file name to be saved</td></tr><tr><td>fileType</td><td>String</td><td>file type (file extension) to be saved</td></tr><tr><td>fileDescription</td><td>String</td><td>Description about document to be saved</td></tr><tr><td>base64FileContent</td><td>String</td><td>Content of the file as base64 encoded</td></tr><tr><td>dmsFolderName</td><td>String</td><td>Folder name that file will be saved to in your document managent system.</td></tr><tr><td>documentFields</td><td>Array of Json Object</td><td>If you need some metadata information specific to your document management system, we provide this information in this field.</td></tr></tbody></table></div><h4 id="response">Response<a class="hash" href="#response" aria-label="Link to this section">#</a></h4><p>A following json object response is expected as a response. </p><div class="codeblock"><pre class="code" data-lang="text" tabindex="0"><code>{
+    &quot;success&quot; : true,
+  &quot;documentId&quot; : &quot;document id created in your system&quot;,
+  &quot;errorMessage&quot; : &quot;Optional - Error message if success is false&quot;
+}</code></pre></div>

@@ -1,0 +1,63 @@
+<!--meta
+{
+  "title": "Token Base Authentication",
+  "description": "Token base auth is system that customer can register into Diyalog sdk with their application User Info, and can chat between thier application user.",
+  "prev": null,
+  "next": null
+}
+-->
+<p>Token base auth is system that customer can register into Diyalog sdk with their application User Info, and can chat between thier application user. </p><p>With DiyalogSDK User can register in forground mode as well as background mode. Before authentication user need to init DiyalogSDK as below.</p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>   DiyalogEngine.diyalogInstance().Initialize(getApplicationContext());
+   DiyalogEngine.diyalogInstance().waitForReady();</code></pre></div><h3 id="domain-customer-user">DOMAIN CUSTOMER USER<a class="hash" href="#domain-customer-user" aria-label="Link to this section">#</a></h3><p><strong>a. Foreground method</strong>
+For customer user registration client need to call below method with necessary information. After successfully register on server it will create session in Diyalog SDK and can start messaging. Using below method if user already created session in Diyalog SDK, then it will directly open that session and user can start messaging.</p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>DiyalogEngine.diyalogInstance().startTokenAuth(dlgToken: “diyalogToken”, deviceID: “DeviceID”, isStartActivityIndicator: “Pass True False”, customerID: “CustomerID”, customerName: &quot;Rane&quot;, customerPhone: &quot;234567890&quot;, customerEmail: &quot;test@test.com&quot;)</code></pre></div><p><strong>context</strong> - Activity context
+<strong>dlgToken</strong> - Main application server will return Diyalog Token when user will login into main application
+<strong>DeviceId</strong> - domain specific device id. this is for domain validation
+<strong>CustId</strong> - domain customer id
+<strong>CustName</strong> - customer name
+<strong>CustPhone</strong> -  customer phone number (Optional)
+<strong>CustEmail</strong> – customer email address (Optional)</p><p><strong>b. Background method</strong>
+When customer user will call background method then it will be register on server and after successfully register, it will create session into sdk.
+And when user will click on Diyalog chat icon from main application to open sdk, it will directly open that session. user does not wait for register.
+And In background method if there is any failure then it will pass error message into failure callback.</p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code> DiyalogEngine.diyalogInstance().startTokenAuthInBackground(context,dlgToken,deviceId,
+                               customerId,customerName, customerPhone, customerEmail, new TokenAuthResponse() {
+                    @Override
+                    public boolean success() {
+                        Log.e(&quot;Auth In Bakground&quot;,&quot;==&gt;&gt; Success &quot;);
+                        return false;
+                    }
+
+                    @Override
+                    public String failure(String errorMsg) {
+                        Log.e(&quot;Auth In Bakground&quot;,&quot;==&gt;&gt; Error: &quot;+errorMsg);
+                        return null;
+                    }
+                }) ;</code></pre></div><h3 id="domain-staff-user">DOMAIN STAFF USER<a class="hash" href="#domain-staff-user" aria-label="Link to this section">#</a></h3><p><strong>a. Foreground method</strong>
+For staff user registration client need to call below method with necessary information. After successfully register on server it will create session in Diyalog SDK and can start messaging. Using below method if user already created session in Diyalog SDK, then it will directly open that session and user can start messaging.</p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>   DiyalogEngine.diyalogInstance().startDomainUserTokenAuth( context,  dlgToken,   sessionId,
+                                         userId,
+                                         userName,
+                                         userPhone,
+                                         userEmail);</code></pre></div><p><strong>context</strong> - Activity context
+<strong>dlgToken</strong> - Main application server will return Diyalog Token when user will login into main application
+<strong>sessionId</strong> – Staff user&#x27;s sessionId
+<strong>userId</strong> - Staff user&#x27;s UserID
+<strong>UserName</strong> - Staff user&#x27;s UserName
+<strong>userPhone</strong>  - Staff user&#x27;s PhoneNumber(Optional)
+<strong>userEmail</strong> - Staff user&#x27;s EmailID (Optional)</p><p><strong>b. Background method</strong>
+When staff user will call background method then it will be register on server and after successfully register, it will create session into sdk.
+And when user will click on Diyalog chat icon from main application to open sdk, it will directly open that session. user does not wait for register.
+And In background method if there is any failure then it will pass error message into failure callback.</p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code> DiyalogEngine.diyalogInstance().startDomainUserTokenAuthInBackground(context,  dlgToken,   sessionId, userId,
+                                         userName, userPhone, userEmail, new TokenAuthResponse() {
+                    @Override
+                    public boolean success() {
+                        Log.e(&quot;Auth In Bakground&quot;,&quot;==&gt;&gt; Success &quot;);
+                        return false;
+                    }
+
+                    @Override
+                    public String failure(String errorMsg) {
+                        Log.e(&quot;Auth In Bakground&quot;,&quot;==&gt;&gt; Error: &quot;+errorMsg);
+                        return null;
+                    }
+                }) ;</code></pre></div><h3 id="get-active-sessions">Get Active sessions<a class="hash" href="#get-active-sessions" aria-label="Link to this section">#</a></h3><p>User can get all sessions list those already registered in diyalog SDK. This method will be use for both Domain customer user and staff user.</p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>ArrayList&lt;AccountVo&gt; sessionList = DiyalogEngine.diyalogInstance().getActiveSessions();
+                </code></pre></div><p>This method will return list of saved session from sdk.
+It will contain userInfo as below:</p><ul><li>ApplicationUserID</li><li>AuthID</li><li>UserName</li><li>User Image.</li></ul><h3 id="messaging-from-specific-user">Messaging from specific User<a class="hash" href="#messaging-from-specific-user" aria-label="Link to this section">#</a></h3><p>User can start messaging from specific user. If session already saved into Diyalog SDK then user can start messaging with thier UserID. </p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>DiyalogEngine.diyalogInstance().startMessagingWithUserId(context,customerId);</code></pre></div><p><strong>context</strong> - Activity context
+<strong>customerId</strong> -  domain customer id</p><p>This method will be use for both Domain customer user and staff user.</p><h1 id="new-document">New Document<a class="hash" href="#new-document" aria-label="Link to this section">#</a></h1>

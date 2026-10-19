@@ -1,0 +1,115 @@
+<!--meta
+{
+  "title": "How to use Diyalog Android SDK",
+  "description": "Diyalog SDK is used for enabling messaging for your application. It is a multi-platform communication Messaging SDK for mobile and web. It is easy to...",
+  "prev": {
+    "href": "/docs/getstarted",
+    "label": "Getting Started"
+  },
+  "next": {
+    "href": "/docs/android_configuration",
+    "label": "Configure your SDK"
+  }
+}
+-->
+<p>Diyalog SDK is used for enabling messaging for your application. It is a multi-platform communication Messaging SDK for mobile and web. It is easy to integrate, save development cost and delight users with a stable, secure and customization messaging.</p><h2 id="sdk-supports">SDK Supports<a class="hash" href="#sdk-supports" aria-label="Link to this section">#</a></h2><p>Diyalog SDK supported with Android 4.0.3(API level 15) &amp; Above</p><h2 id="integration-steps">Integration Steps<a class="hash" href="#integration-steps" aria-label="Link to this section">#</a></h2><p><strong>Step 1:</strong> Open your Project level build.gradle file and add below mentioned maven repository Url in build.gradle file.  </p><div class="codeblock"><pre class="code" data-lang="jsx" tabindex="0"><code>repositories <span class="tk t-punctuation">{</span>
+    <span class="tk t-function">jcenter</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span>
+    <span class="tk t-function">mavenCentral</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span>
+    <span class="tk t-operator">...</span>
+    maven <span class="tk t-punctuation">{</span>
+        credentials <span class="tk t-punctuation">{</span>
+            username mavenUser
+            password mavenPassword
+        <span class="tk t-punctuation">}</span>
+        url <span class="tk t-string">&#x27;https://mavenrepo.diyalog.im/repository/maven-releases/&#x27;</span>
+    <span class="tk t-punctuation">}</span>
+<span class="tk t-punctuation">}</span></code></pre></div><blockquote><p><strong>Note:</strong> You will need credential for access our private repository. We will create a user for your company. Please contact us to get mavenUser and mavenPassword for accessing repository.</p></blockquote><p><strong>Step 2:</strong> Open module level build.gradle file.</p><ul><li><p><strong>a.</strong> Set compile and target sdk version to 26 and above</p><div class="codeblock"><pre class="code" data-lang="jsx" tabindex="0"><code>    compileSdkVersion <span class="tk t-number">26</span>
+        defaultConfig <span class="tk t-punctuation">{</span>
+            <span class="tk t-operator">--</span>
+            minSdkVersion <span class="tk t-number">15</span>
+            targetSdkVersion <span class="tk t-number">26</span>
+            <span class="tk t-operator">--</span>
+        multiDexEnabled <span class="tk t-boolean">true</span>
+        <span class="tk t-punctuation">}</span>
+        dexOptions <span class="tk t-punctuation">{</span>
+            javaMaxHeapSize <span class="tk t-string">&quot;2g&quot;</span>
+        <span class="tk t-punctuation">}</span>
+        lintOptions <span class="tk t-punctuation">{</span>
+            abortOnError <span class="tk t-boolean">false</span>
+        <span class="tk t-punctuation">}</span></code></pre></div></li><li><p><strong>b.</strong> Add Diyalog Android dependency to your dependency section of module build.gradle file.</p><div class="codeblock"><pre class="code" data-lang="jsx" tabindex="0"><code>implementation <span class="tk t-string">&quot;im.diyalog:DiyalogEngine:version-no&quot;</span></code></pre></div><p>  if you are using 3.* version of com.squareup.okhttp3 in your project. This cause an library conflict. Because DiyalogSDk is using 4.7.2 version of com.squareup.okhttp3. For solving this, you should add DiyalogEngine dependency as follows.</p><div class="codeblock"><pre class="code" data-lang="jsx" tabindex="0"><code><span class="tk t-function">implementation</span> <span class="tk t-punctuation">(</span><span class="tk t-parameter">&#x27;im</span><span class="tk t-parameter t-punctuation">.</span><span class="tk t-parameter">diyalog</span><span class="tk t-parameter t-operator">:</span><span class="tk t-parameter">DiyalogEngine</span><span class="tk t-parameter t-operator">:</span><span class="tk t-parameter">version</span><span class="tk t-parameter t-operator">-</span><span class="tk t-parameter">no’</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">{</span>
+  transitive <span class="tk t-boolean">true</span>
+  exclude group<span class="tk t-operator">:</span> <span class="tk t-string">&quot;com.squareup.okhttp3&quot;</span>
+<span class="tk t-punctuation">}</span></code></pre></div><p>  Diyalog SDK also has feature push notification and sending location between peers. After 2020, Google Services not support apis of them for Huawei devices. we separated map and notification integration regarding as stores due to this. Therefore, you should add following Diyalog dependency based on Google and Huawei application store.  </p><p>  For application that deployed to Google App Store :</p><div class="codeblock"><pre class="code" data-lang="jsx" tabindex="0"><code>implementation <span class="tk t-string">&quot;im.diyalog:DiyalogGoogleExtension:version-no&quot;</span></code></pre></div><p>  For application that deployed to Huawei App Gallery :</p><div class="codeblock"><pre class="code" data-lang="jsx" tabindex="0"><code>implementation <span class="tk t-string">&quot;im.diyalog:DiyalogHuaweiExtension:version-no&quot;</span></code></pre></div><p>  <strong>*version-no</strong> should be the current stable version of Diyalog Android SDK.</p></li></ul><p><strong>Step 3:</strong> If you will use sending and receiving location messages, you should do this step. Otherwise you can skip this step. </p><ul><li><p><strong>For Google Android Store :</strong><br>
+Open your project AndroidManifest.xml file and add below line of code inside application tag.  </p><div class="codeblock"><pre class="code" data-lang="jsx" tabindex="0"><code><span class="tk t-tag t-punctuation">&lt;</span><span class="tk t-tag">meta-data</span><span class="tk t-tag"></span>
+<span class="tk t-tag">    </span><span class="tk t-tag t-attr-name t-namespace">android:</span><span class="tk t-tag t-attr-name">name</span><span class="tk t-tag t-attr-value t-punctuation t-attr-equals">=</span><span class="tk t-tag t-attr-value t-punctuation">&quot;</span><span class="tk t-tag t-attr-value">com.google.android.geo.API_KEY</span><span class="tk t-tag t-attr-value t-punctuation">&quot;</span><span class="tk t-tag"></span>
+<span class="tk t-tag">    </span><span class="tk t-tag t-attr-name t-namespace">android:</span><span class="tk t-tag t-attr-name">value</span><span class="tk t-tag t-attr-value t-punctuation t-attr-equals">=</span><span class="tk t-tag t-attr-value t-punctuation">&quot;</span><span class="tk t-tag t-attr-value">YOUR_API_KEY_HERE</span><span class="tk t-tag t-attr-value t-punctuation">&quot;</span><span class="tk t-tag"> </span><span class="tk t-tag t-punctuation">/&gt;</span></code></pre></div><blockquote><p><strong>Note</strong> : Replace <span style="color:#d60b0b;border-radius:2px;padding:0.2rem">YOUR_API_KEY_HERE</span> with your actual <strong>Map API</strong> key which you will get from your google Api console
+To get Map API key please check <a href="https://developers.google.com/maps/documentation/android-api/signup" target="_blank" rel="noopener noreferrer">Maps SDK for Android document.</a></p></blockquote></li><li><p><strong>For Huawei devices that use Huawei App Gallery :</strong><br>
+Add agconnect-services.json file that created with map api key with ypu app account in Huawei Mobile Services to your project.</p></li></ul><p><strong>Step 4:</strong> After all dependencies added to your project, you should initialise Diyalog. For doing this you have two choices.</p><ul><li>By calling initiliasation codes<br>You should call configuration setting methods and initialise methods of Diyalog SDK in your Application class or another class that you want to start DiyalogSDK. If you want to start Diyalog your other class instead fo Application class, you must be care that calling these initialisation methods only once in your system. Therefore, we are recomending that initiliase Diyalog in your Application class.<br></li></ul><div class="codeblock"><pre class="code" data-lang="jsx" tabindex="0"><code>    <span class="tk t-keyword">public</span> <span class="tk t-keyword">class</span> <span class="tk t-class-name">Application</span> <span class="tk t-keyword">extends</span> <span class="tk t-class-name">android</span><span class="tk t-class-name t-punctuation">.</span><span class="tk t-class-name">app</span><span class="tk t-class-name t-punctuation">.</span><span class="tk t-class-name">Application</span> <span class="tk t-punctuation">{</span>
+
+        @Override
+        <span class="tk t-keyword">protected</span> <span class="tk t-keyword">void</span> <span class="tk t-function">attachBaseContext</span><span class="tk t-punctuation">(</span><span class="tk t-parameter">Context base</span><span class="tk t-punctuation">)</span> <span class="tk t-punctuation">{</span>
+            <span class="tk t-keyword">super</span><span class="tk t-punctuation">.</span><span class="tk t-function">attachBaseContext</span><span class="tk t-punctuation">(</span>base<span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
+            MultiDex<span class="tk t-punctuation">.</span><span class="tk t-function">install</span><span class="tk t-punctuation">(</span><span class="tk t-keyword">this</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
+        <span class="tk t-punctuation">}</span>
+
+        @Override
+        <span class="tk t-keyword">public</span> <span class="tk t-keyword">void</span> <span class="tk t-function">onCreate</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span> <span class="tk t-punctuation">{</span>
+            <span class="tk t-keyword">super</span><span class="tk t-punctuation">.</span><span class="tk t-function">onCreate</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
+
+            <span class="tk t-comment">//Your app code</span>
+            <span class="tk t-operator">...</span>
+
+            <span class="tk t-comment">// Create and initialise Diyalog</span>
+            <span class="tk t-comment">//Set required configuration</span>
+            DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span><span class="tk t-function">setAppName</span><span class="tk t-punctuation">(</span><span class="tk t-string">&quot;DemoApp&quot;</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
+            DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span><span class="tk t-function">setApiAppId</span><span class="tk t-punctuation">(</span><span class="tk t-tag t-punctuation">&lt;</span><span class="tk t-tag t-class-name">YOUR_APP_ID</span><span class="tk t-tag t-punctuation">&gt;</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
+            DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span><span class="tk t-function">setApiAppKey</span><span class="tk t-punctuation">(</span><span class="tk t-string">&quot;&lt;YOUR_APP_KEY&gt;&quot;</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
+            DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span><span class="tk t-function">setEndpoints</span><span class="tk t-punctuation">(</span><span class="tk t-keyword">new</span> <span class="tk t-class-name">String</span><span class="tk t-punctuation">[</span><span class="tk t-punctuation">]</span><span class="tk t-punctuation">{</span><span class="tk t-string">&quot;wss://&lt;YOUR_DIYALOG_SERVER_ENDPOINT_ADDRESS&gt;&quot;</span><span class="tk t-punctuation">}</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
+
+            String<span class="tk t-punctuation">[</span><span class="tk t-punctuation">]</span> trustedKeys <span class="tk t-operator">=</span> <span class="tk t-keyword">new</span> <span class="tk t-class-name">String</span><span class="tk t-punctuation">[</span><span class="tk t-punctuation">]</span><span class="tk t-punctuation">{</span>
+                <span class="tk t-string">&quot;&lt;YOUR_DIYALOG_ENVIRONMENT_PUBLIC_KEY_1&quot;</span><span class="tk t-punctuation">,</span>
+                <span class="tk t-string">&quot;&lt;YOUR_DIYALOG_ENVIRONMENT_PUBLIC_KEY_2&quot;</span><span class="tk t-punctuation">,</span>
+                <span class="tk t-string">&quot;&lt;YOUR_DIYALOG_ENVIRONMENT_PUBLIC_KEY_3&quot;</span><span class="tk t-punctuation">,</span>
+                <span class="tk t-string">&quot;&lt;YOUR_DIYALOG_ENVIRONMENT_PUBLIC_KEY_4&quot;</span><span class="tk t-punctuation">,</span>
+                <span class="tk t-string">&quot;&lt;YOUR_DIYALOG_ENVIRONMENT_PUBLIC_KEY_5&quot;</span><span class="tk t-punctuation">,</span>
+                <span class="tk t-string">&quot;&lt;YOUR_DIYALOG_ENVIRONMENT_PUBLIC_KEY_6&quot;</span>
+            <span class="tk t-punctuation">}</span><span class="tk t-punctuation">;</span>
+            DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span><span class="tk t-function">setTrustedKeys</span><span class="tk t-punctuation">(</span>trustedKeys<span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
+
+            <span class="tk t-comment">// Create Diyalog</span>
+            AndroidContext<span class="tk t-punctuation">.</span><span class="tk t-function">setContext</span><span class="tk t-punctuation">(</span><span class="tk t-function">getApplicationContext</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
+            DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span><span class="tk t-function">createDiyalog</span><span class="tk t-punctuation">(</span><span class="tk t-keyword">this</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
+            DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span><span class="tk t-function">waitForReady</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
+
+            <span class="tk t-comment">// set here you application theme color</span>
+            DiyalogStyle style <span class="tk t-operator">=</span> DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span>style<span class="tk t-punctuation">;</span>
+            style<span class="tk t-punctuation">.</span><span class="tk t-function">setMainColor</span><span class="tk t-punctuation">(</span>Color<span class="tk t-punctuation">.</span><span class="tk t-function">parseColor</span><span class="tk t-punctuation">(</span><span class="tk t-string">&quot;#FFFF4081&quot;</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
+
+        <span class="tk t-punctuation">}</span>
+    <span class="tk t-punctuation">}</span></code></pre></div><ul><li>By extending Diyalog SDK DiyalogEngineApplication class.<br>Create Application class and extend it with <strong>DiyalogEngineApplication</strong>. And override <strong>onConfigureDiyalogEngine()</strong> method.
+Inside that method set below configure. There is no need calling any createDiyalog function if extend <strong>DiyalogEngineApplication</strong> class of SDK. Constructor of this class will handle setting configuration and creating Diyalog.  </li></ul><div class="codeblock"><pre class="code" data-lang="jsx" tabindex="0"><code>    <span class="tk t-keyword">public</span> <span class="tk t-keyword">class</span> <span class="tk t-class-name">DiyalogApplication</span> <span class="tk t-keyword">extends</span> <span class="tk t-class-name">DiyalogEngineApplication</span> <span class="tk t-punctuation">{</span>
+        
+        @Override
+        <span class="tk t-keyword">public</span> <span class="tk t-keyword">void</span> <span class="tk t-function">onConfigureDiyalogEngine</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span> <span class="tk t-punctuation">{</span>
+            
+            DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span><span class="tk t-function">setAppName</span><span class="tk t-punctuation">(</span><span class="tk t-string">&quot;DemoApp&quot;</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
+            DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span><span class="tk t-function">setApiAppId</span><span class="tk t-punctuation">(</span><span class="tk t-tag t-punctuation">&lt;</span><span class="tk t-tag t-class-name">YOUR_APP_ID</span><span class="tk t-tag t-punctuation">&gt;</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
+            DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span><span class="tk t-function">setApiAppKey</span><span class="tk t-punctuation">(</span><span class="tk t-string">&quot;&lt;YOUR_APP_KEY&gt;&quot;</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
+            DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span><span class="tk t-function">setEndpoints</span><span class="tk t-punctuation">(</span><span class="tk t-keyword">new</span> <span class="tk t-class-name">String</span><span class="tk t-punctuation">[</span><span class="tk t-punctuation">]</span><span class="tk t-punctuation">{</span><span class="tk t-string">&quot;wss://&lt;YOUR_DIYALOG_SERVER_ENDPOINT_ADDRESS&gt;&quot;</span><span class="tk t-punctuation">}</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
+
+            String<span class="tk t-punctuation">[</span><span class="tk t-punctuation">]</span> trustedKeys <span class="tk t-operator">=</span> <span class="tk t-keyword">new</span> <span class="tk t-class-name">String</span><span class="tk t-punctuation">[</span><span class="tk t-punctuation">]</span><span class="tk t-punctuation">{</span>
+                <span class="tk t-string">&quot;&lt;YOUR_DIYALOG_ENVIRONMENT_PUBLIC_KEY_1&quot;</span><span class="tk t-punctuation">,</span>
+                <span class="tk t-string">&quot;&lt;YOUR_DIYALOG_ENVIRONMENT_PUBLIC_KEY_2&quot;</span><span class="tk t-punctuation">,</span>
+                <span class="tk t-string">&quot;&lt;YOUR_DIYALOG_ENVIRONMENT_PUBLIC_KEY_3&quot;</span><span class="tk t-punctuation">,</span>
+                <span class="tk t-string">&quot;&lt;YOUR_DIYALOG_ENVIRONMENT_PUBLIC_KEY_4&quot;</span><span class="tk t-punctuation">,</span>
+                <span class="tk t-string">&quot;&lt;YOUR_DIYALOG_ENVIRONMENT_PUBLIC_KEY_5&quot;</span><span class="tk t-punctuation">,</span>
+                <span class="tk t-string">&quot;&lt;YOUR_DIYALOG_ENVIRONMENT_PUBLIC_KEY_6&quot;</span>
+            <span class="tk t-punctuation">}</span><span class="tk t-punctuation">;</span>
+            DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span><span class="tk t-function">setTrustedKeys</span><span class="tk t-punctuation">(</span>trustedKeys<span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
+
+            <span class="tk t-comment">// set here you application theme color</span>
+            DiyalogStyle style <span class="tk t-operator">=</span> DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span>style<span class="tk t-punctuation">;</span>
+            style<span class="tk t-punctuation">.</span><span class="tk t-function">setMainColor</span><span class="tk t-punctuation">(</span>Color<span class="tk t-punctuation">.</span><span class="tk t-function">parseColor</span><span class="tk t-punctuation">(</span><span class="tk t-string">&quot;#FFFF4081&quot;</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
+        <span class="tk t-punctuation">}</span>
+    <span class="tk t-punctuation">}</span></code></pre></div><p>Now you are ready to use Diyalog SDK in your application.  You should read the next section about configuration parameters.
+Diyalog SDK gives you many customization in the chat views. You can learn details about styling Diyalog in <strong><a href="/docs/android_style">styling document.</a></strong></p>

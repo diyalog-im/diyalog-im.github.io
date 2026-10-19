@@ -1,0 +1,135 @@
+<!--meta
+{
+  "title": "Token Base Authentication",
+  "description": "There is a token-based authentication mechanism that allows a user who is logged in to your mobile application to securely activate the device they are logged in to in the Diyalog system. A user who has activated dialogue can now chat, make voice or video calls, and receive messages sent from your backoffice applications via that device.",
+  "prev": {
+    "href": "/docs/android_online_help",
+    "label": "Starting Online Help"
+  },
+  "next": {
+    "href": "/docs/iOS_getting_started",
+    "label": "How to use Diyalog IOS SDK"
+  }
+}
+-->
+<p>There is a token-based authentication mechanism that allows a user who is logged in to your mobile application to securely activate the device they are logged in to in the Diyalog system. A user who has activated dialogue can now chat, make voice or video calls, and receive messages sent from your backoffice applications via that device.</p><p>In order to perform token-based authentication for Dialog activation from your mobile application, you must first configure the Diyalog SDK and create the Dialog Instance once your application is opened. You can find details for these processes in the <strong>How ​​to use Dialog</strong>, <strong>Configuration</strong> and <strong>Styling</strong> documents.</p><h2 id="domain-customer-user">Domain Customer User<a class="hash" href="#domain-customer-user" aria-label="Link to this section">#</a></h2><p>The general flow of the token-based authentication mechanism of the Diyalog system for customers is tried to be shown in the following diagram.</p><p><img src="/assets/images/mobileAppAuth-1c7cf240e88107cc60ca08f9f87edbb1.png"></p><p>As explained in the flow above, in order to initiate Diyalog activation on that device for the user who is logged in to your mobile application, you are expected to generate a random token specific to Diyalog in your backend server. Your mobile application should receive this token and give it to the methods detailed below to DiyalogSDK. DiyalogSDK receives this token and sends it to its own server, and the Diyalog server will validate this token by calling your <a href="/docs/diyalog-required-api-authentication-services#customer-token-verification-service-api">checkauthtoken</a> API that you will provide, and will activate the user on that device after verification.</p><p>You can activate Diyalog in your mobile application with two different methods. The first of these is to use the method we call the background method, and the other is to use the method we call the frontend method. The background method activates Diyalog in the background, gives you the result, and then closes the Diyalog server connections. The other method activates the user via Diyalog and keeps the connections to server open. This second method should be used if Diyalog screens will be opened directly after the user activation. If Dialog screens will not be opened directly to the user and the user will use Diyalog screens later when desired, the background method should be used.</p><p>Regardless of which method is used, after your user logs into your application on your system, you are expected to generate a token to authenticate your user on your system and give this token to the method you call so that Diyalog can authenticate your user via your servers. Diyalog will receive this token and send it to its own server, and Diyalog server will send this token to the API detailed in the <a href="/docs/diyalog-required-api-authentication-services#customer-token-verification-service-api">checkauthtoken</a> document below and expected to be implemented on your servers to perform the verification. After verification, the user is created in the Diyalog system and the user is bound with the device.</p><p><strong>a. Background method</strong></p><p>With this method, your user will be registered securely to the Diyalog system. After registration, a session will be created in the SDK then the SDK will close its connections with the server.</p><p><strong>Method Definition :</strong></p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>public void startTokenAuthInBackground(
+    Activity context, 
+    String dlgToken, 
+    String deviceId,
+    String customerId,
+    String customerName,
+    Long customerPhone,
+    String customerEmail,
+    TokenAuthResponse tokenAuthResponse)</code></pre></div><p><strong>Usage :</strong></p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>DiyalogEngine.diyalogInstance().startTokenAuthInBackground(
+                        yourActivity.this, 
+                        &quot;&lt;Token generated on your server&gt;&quot;,
+                        &quot;&lt;device id corralated with token&gt;&quot;, 
+                        &quot;&lt;customerId&gt;&quot;,
+                        &quot;&lt;Full name of the customer&gt;&quot;, 
+                        &quot;&lt;Optional - Customer phone number&gt;&quot;,
+                        &quot;&lt;Optional - Customer email address&gt;&quot;, 
+                        new TokenAuthResponse() {
+                            @Override
+                            public void success() {
+                                Log.d(&quot;Auth In Bakground&quot;, &quot;==&gt;&gt; Success&quot;);
+                            }
+
+                            @Override
+                            public void failure(TokenAuthError tokenAuthError) {
+                                Log.e(&quot;Auth In Bakground&quot;, &quot;==&gt;&gt; Error Message: &quot; + tokenAuthError.getErrorMsg());
+                                Log.e(&quot;Auth In Bakground&quot;, &quot;==&gt;&gt; Error Code: &quot;+ getString(im.diyalog.sdk.R.string.auth_error_technical_reason)+&quot; &quot;+ tokenAuthError.getErrorCode());
+                            }
+                        });</code></pre></div><p><strong>Parameters :</strong></p><div class="table-wrap"><table><thead><tr><th>Parameter Name</th><th>Type</th><th>Description</th><th>Mandatory</th></tr></thead><tbody><tr><td>context</td><td>Activity</td><td>The android activity object from which you call the method</td><td>Yes</td></tr><tr><td>dlgToken</td><td>String</td><td>Token generated for logged in user for Diyalog auth</td><td>Yes</td></tr><tr><td>deviceID</td><td>String</td><td>Unique device id corralated with token</td><td>Yes</td></tr><tr><td>customerID</td><td>String</td><td>Customer Id of the user</td><td>Yes</td></tr><tr><td>customerName</td><td>String</td><td>Name of the user</td><td>Yes</td></tr><tr><td>customerPhone</td><td>String</td><td>Phone number  of the user</td><td>No</td></tr><tr><td>customerEmail</td><td>String</td><td>Email address of the user</td><td>No</td></tr></tbody></table></div><p>The method runs asynchronously and its result is returned in the completion/callback function result in <a href="/docs/android_tokenBaseAuth#tokenauthresponse">TokenAuthResponse</a>.</p><p><strong>b. Foreground method</strong></p><p>This method is different from the background method, if Diyalog messaging screens will be opened and used immediately after Diyalog activation, you can use this method. This method was added to prevent delays during the establishment of the Diyalog server connection with the client.</p><p>If Diyalog screens will not be opened after activation, you should not use this method. Because a connection will remain open in the Diyalog system unnecessarily.</p><p><strong>Method Definition :</strong></p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>public void startTokenAuthForOpenDlg(
+    Activity context, 
+    String dlgToken, 
+    String deviceId,
+    String customerId,
+    String customerName,
+    Long customerPhone,
+    String customerEmail,
+    TokenAuthResponse tokenAuthResponse)</code></pre></div><p><strong>Usage :</strong></p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>DiyalogEngine.diyalogInstance().startTokenAuthForOpenDlg(
+    dlgToken: &quot;&lt;Token generated on your server&gt;&quot;, 
+    deviceID: &quot;&lt;device id corralated with token&gt;&quot;, 
+    customerID: &quot;&lt;customerId&gt;&quot;, 
+    customerName: &quot;&lt;Full name of the customer&gt;&quot;, 
+    customerPhone: &quot;&lt;Optional - Customer phone number&gt;&quot;, 
+    customerEmail: &quot;&lt;Optional - Customer email address&gt;&quot;) { (success, errorMessage) in
+
+        if(success)
+        {
+            print(&quot;Success&quot;)
+        }else{
+            //print(&quot;there is an error&quot;)
+            print(&quot;there is an error \(String(describing: errorMessage?.errorCode))&quot;)
+        }
+
+    }
+DiyalogEngine.diyalogInstance().startTokenAuthForOpenDlg(
+        yourActivity.this, 
+        &quot;&lt;Token generated on your server&gt;&quot;,
+        &quot;&lt;device id corralated with token&gt;&quot;, 
+        &quot;&lt;customerId&gt;&quot;,
+        &quot;&lt;Full name of the customer&gt;&quot;, 
+        &quot;&lt;Optional - Customer phone number&gt;&quot;,
+        &quot;&lt;Optional - Customer email address&gt;&quot;, 
+        new TokenAuthResponse() {
+            @Override
+            public void success() {
+                Log.d(&quot;Auth In Bakground&quot;, &quot;==&gt;&gt; Success&quot;);
+            }
+
+            @Override
+            public void failure(TokenAuthError tokenAuthError) {
+                Log.e(&quot;Auth In Bakground&quot;, &quot;==&gt;&gt; Error Message: &quot; + tokenAuthError.getErrorMsg());
+                Log.e(&quot;Auth In Bakground&quot;, &quot;==&gt;&gt; Error Code: &quot;+ getString(im.diyalog.sdk.R.string.auth_error_technical_reason)+&quot; &quot;+ tokenAuthError.getErrorCode());
+            }
+        });</code></pre></div><p><strong>Parameters :</strong></p><div class="table-wrap"><table><thead><tr><th>Parameter Name</th><th>Type</th><th>Description</th><th>Mandatory</th></tr></thead><tbody><tr><td>context</td><td>Activity</td><td>The android activity object from which you call the method</td><td>Yes</td></tr><tr><td>dlgToken</td><td>String</td><td>Token generated for logged in user for Diyalog auth</td><td>Yes</td></tr><tr><td>deviceID</td><td>String</td><td>Unique device id corralated with token</td><td>Yes</td></tr><tr><td>customerID</td><td>String</td><td>Customer Id of the user</td><td>Yes</td></tr><tr><td>customerName</td><td>String</td><td>Name of the user</td><td>Yes</td></tr><tr><td>customerPhone</td><td>String</td><td>Phone number  of the user</td><td>No</td></tr><tr><td>customerEmail</td><td>String</td><td>Email address of the user</td><td>No</td></tr></tbody></table></div><p>The method runs asynchronously and its result is returned in the completion/callback function result.</p><p><strong>result :</strong></p><div class="table-wrap"><table><thead><tr><th>Parameter Name</th><th>Type</th><th>Description</th><th>Values</th></tr></thead><tbody><tr><td>success</td><td>Boolean</td><td>It returns activation success or nor.</td><td>true : Success false: failed</td></tr><tr><td>error</td><td>TokenAuthError</td><td>Failure detail if activation is failed.</td><td>Instance of <a href="/docs/iOS_TokenBaseAuthentication#tokenautherror">TokenAuthError</a></td></tr></tbody></table></div><h2 id="domain-staff-user">Domain Staff User<a class="hash" href="#domain-staff-user" aria-label="Link to this section">#</a></h2><p><strong>a. Foreground method</strong></p><p>For staff user registration client need to call below method with necessary information. After successfully register on server it will create session in Diyalog SDK and can start messaging. Using below method if user already created session in Diyalog SDK, then it will directly open that session and user can start messaging.</p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>   DiyalogEngine.diyalogInstance().startDomainUserTokenAuth( context,  dlgToken,   sessionId,
+                                         userId,
+                                         userName,
+                                         userPhone,
+                                         userEmail);</code></pre></div><p><strong>context</strong> - Activity context</p><p><strong>dlgToken</strong> - Main application server will return Diyalog Token when user will login into main application</p><p><strong>sessionId</strong> – Staff user&#x27;s sessionId</p><p><strong>userId</strong> - Staff user&#x27;s UserID</p><p><strong>UserName</strong> - Staff user&#x27;s UserName</p><p><strong>userPhone</strong>  - Staff user&#x27;s PhoneNumber(Optional)</p><p><strong>userEmail</strong> - Staff user&#x27;s EmailID (Optional)</p><p><strong>b. Background method</strong>
+When staff user will call background method then it will be register on server and after successfully register, it will create session into sdk.
+And when user will click on Diyalog chat icon from main application to open sdk, it will directly open that session. user does not wait for register.
+And In background method if there is any failure then it will pass error message into failure callback.</p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code> DiyalogEngine.diyalogInstance().startDomainUserTokenAuthInBackground(context,  dlgToken,   sessionId, userId,
+                                         userName, userPhone, userEmail, new TokenAuthResponse() {
+                    @Override
+                    public void success() {
+                        Log.e(&quot;Auth In Bakground&quot;,&quot;==&gt;&gt; Success &quot;);
+                       
+                    }
+
+                    @Override
+                    public void failure(TokenAuthError tokenAuthError) {
+                        Log.e(&quot;Auth In Bakground&quot;, &quot;==&gt;&gt; Error Message: &quot; + tokenAuthError.getErrorMsg());
+                        Log.e(&quot;Auth In Bakground&quot;, &quot;==&gt;&gt; Error Code: &quot;+  tokenAuthError.getErrorCode());
+                    }
+                }) ;</code></pre></div><h2 id="get-active-sessions">Get Active sessions<a class="hash" href="#get-active-sessions" aria-label="Link to this section">#</a></h2><p>User can get all sessions list those already registered in diyalog SDK. This method will be use for both Domain customer user and staff user.</p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>ArrayList&lt;AccountVo&gt; sessionList = DiyalogEngine.diyalogInstance().getActiveSessions();</code></pre></div><p>This method will return list of saved session from sdk.
+It will contain userInfo as below:</p><ul><li>ApplicationUserID</li><li>AuthID</li><li>UserName</li><li>User Image.</li><li>User is active or not</li><li>Unread message count</li></ul><h2 id="messaging-from-specific-user">Messaging from specific User<a class="hash" href="#messaging-from-specific-user" aria-label="Link to this section">#</a></h2><p>User can start messaging from specific user. If session already saved into Diyalog SDK then user can start messaging with thier UserID. </p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>DiyalogEngine.diyalogInstance().startMessagingWithUserId(context,customerId);</code></pre></div><p><strong>context</strong> - Activity context</p><p><strong>customerId</strong> -  domain customer id</p><p>This method will be use for both Domain customer user and staff user.</p><h2 id="delete-session-of-user">Delete session of user<a class="hash" href="#delete-session-of-user" aria-label="Link to this section">#</a></h2><p>Client can delete session of diyalog sdk for any user.</p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>boolean isDelted = DiyalogEngine.diyalogInstance().deleteSessionOfUser(customerId); </code></pre></div><h2 id="get-total-unread-count-into-main-application">Get total unread count into main application.<a class="hash" href="#get-total-unread-count-into-main-application" aria-label="Link to this section">#</a></h2><p>Client can get total no of unread message count into main application, so they can set unread badge count into main application. Client need to subscribe unread count event as below:</p><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code> DiyalogEngine.diyalogInstance().subscribeToTotalUnreadCountEvent(new ValueChangedListener&lt;Integer&gt;() {
+                    @Override
+                    public void onChanged(Integer val, Value&lt;Integer&gt; valueModel) {
+                        unreadCount.setText(String.valueOf(val));  // unreadCount is textview for display unread message count.
+                    }
+                });
+</code></pre></div><h3 id="tokenauthresponse">TokenAuthResponse<a class="hash" href="#tokenauthresponse" aria-label="Link to this section">#</a></h3><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>public interface TokenAuthResponse{
+        void success();
+        void failure(TokenAuthError tokenAuthError);
+    }</code></pre></div><p><strong>result :</strong></p><div class="table-wrap"><table><thead><tr><th>Parameter Name</th><th>Type</th><th>Description</th><th>Values</th></tr></thead><tbody><tr><td>success</td><td>Boolean</td><td>It returns activation success or nor.</td><td>true : Success false: failed</td></tr><tr><td>error</td><td>TokenAuthError</td><td>Failure detail if activation is failed.</td><td>Instance of <a href="/docs/android_tokenBaseAuth#tokenautherror">TokenAuthError</a></td></tr></tbody></table></div><h3 id="tokenautherror">TokenAuthError<a class="hash" href="#tokenautherror" aria-label="Link to this section">#</a></h3><div class="codeblock"><pre class="code" data-lang="sh" tabindex="0"><code>public class TokenAuthError {
+    public String errorCode;
+    public String errorMsg;
+
+    public String getErrorCode() {
+        return errorCode;
+    }
+
+    public void setErrorCode(String errorCode) {
+        this.errorCode = errorCode;
+    }
+
+    public String getErrorMsg() {
+        return errorMsg;
+    }
+
+    public void setErrorMsg(String errorMsg) {
+        this.errorMsg = errorMsg;
+    }
+}</code></pre></div><p>In cases where activation fails, the following errorCode and errorMsg values ​​are returned.</p><div class="table-wrap"><table><thead><tr><th>errorCode</th><th>errorMsg (English)</th><th>errorMsg (Turkish)</th><th>Meaning</th></tr></thead><tbody><tr><td>DLGEXCPINP_DVCID</td><td>You must need to pass deviceId.</td><td>deviceId parametresi dolu olmalıdır.</td><td>You did not provide the deviceId parameter to the method correctly.</td></tr><tr><td>DLGEXCPINP_CSTID</td><td>You must need to pass customer Id.</td><td>customerId parametresi dolu olmalıdır.</td><td>You did not provide the customerId parameter to the method correctly.</td></tr><tr><td>DLGEXCPINP_CSTNM</td><td>You must need to pass customer name.</td><td>customerName parametresi dolu olmalıdır.</td><td>You did not provide the customerName parameter to the method correctly.</td></tr><tr><td>DLGEXCPINP_TKN</td><td>You must need to pass diyalog token.</td><td>diyalogToken parametresi dolu olmalıdır.</td><td>You did not provide the diyalogToken parameter to the method correctly.</td></tr><tr><td>DLGEXCPSRV_INVLDNM</td><td>Customer id is invalid.</td><td>Müşteri no hatalı</td><td>Customer Id is not found in the system.</td></tr><tr><td>DLGEXCPSRV_FRBDNCST</td><td>Forbidden customer.</td><td>Yasaklı müşteri.</td><td>Provided customer is forbidden to use Diyalog.</td></tr><tr><td>DLGEXCPSRV_TXHSHEXP</td><td>transactionHash has expired.</td><td>transactionHash bilgisinin süresi geçmiş.</td><td>This error occurs if the internal transaction hash information created in the Diyalog system has been used before. This error may occur when the same activation request is called more than once. It is not expected to occur.</td></tr><tr><td>DLGEXCPSRV_TKNNOTVLD</td><td>dlgToken is not validated by auth server.</td><td>dlgToken otorizasyon sunucusu tarafından doğrulanmadı.</td><td>This error occurs when your token is not verified by the token verification service.</td></tr><tr><td>DLGEXCPSRV_AUTHSRVERR</td><td>Internal failure in Auth server.</td><td>Otorizasyon sunucusu internal hata.</td><td>This error indicates that an internal server error response returned from your token verification service.</td></tr><tr><td>DLGEXCPSRV_BADREQ</td><td>The request rejected by auth server.</td><td>Otorizasyon sunucusu isteği kabul etmedi.</td><td>This error indicates that an bad request response was returned from your token verification service.</td></tr><tr><td>DLGEXCPSRV_TKNEXP</td><td>dlgToken is expired.</td><td>dlgToken süresi dolmuş</td><td>This error is the error code returned by your token verification service when the token has expired.</td></tr><tr><td>DLGEXCPSRV_TKNINVLD</td><td>dlgToken is invalid.</td><td>Geçersiz dlgToken.</td><td>Token is not validated by your token verification service.</td></tr><tr><td>DLGEXCPSRV_DVCIDINVLD</td><td>Invalid device id.</td><td>Geçersiz cihaz id.</td><td>Device id is not found by your token verification service.</td></tr><tr><td>DLGEXCPSRV_SIDINVLD</td><td>Invalid session id.</td><td>Geçersiz session id.</td><td>Session Id is not found by your token verification service.</td></tr><tr><td>DLGEXCPSRV_AUTHSRVINACC</td><td>Token authorisation server is not accessible.</td><td>Token otorizasyon sunucusuna erişim yok.</td><td>Your token verification service is not responding.</td></tr><tr><td>DLGEXCPSRV_INTERR</td><td>message in RpcException</td><td>message in RpcException</td><td>This is rpc exception of the the Diyalog Server.</td></tr><tr><td>DLGEXCPINP_SESID</td><td>You must need to pass session Id.</td><td>Oturum kimliğini geçmeniz gerekiyor.</td><td>You did not provide the sessionId parameter to the method correctly.</td></tr><tr><td>DLGEXCPINP_USRID</td><td>You must need to pass user Id.</td><td>Kullanıcı kimliğini geçmeniz gerekiyor.</td><td>You did not provide the userId parameter to the method correctly.</td></tr><tr><td>DLGEXCPINP_USRNM</td><td>You must need to pass user name.</td><td>Kullanıcı adını geçmeniz gerekiyor.</td><td>You did not provide the userName parameter to the method correctly.</td></tr><tr><td>DLGEXCPSRV_CONNERR</td><td>Unable to connect.</td><td>Unable to connect. Please check that you are connected to the Internet.</td><td>This error occurs when Diyalog SDK is not connected to the Diyalog server due to network or endpoint configuration error.</td></tr></tbody></table></div>
