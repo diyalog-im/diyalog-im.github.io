@@ -23,12 +23,20 @@
             "href": "/docs/android_getting_started"
           },
           {
+            "label": "Initialization Callback",
+            "href": "/docs/android_init_callback"
+          },
+          {
             "label": "Configuration",
             "href": "/docs/android_configuration"
           },
           {
             "label": "Styling",
             "href": "/docs/android_style"
+          },
+          {
+            "label": "Custom Layouts",
+            "href": "/docs/android_custom_layouts"
           },
           {
             "label": "Notifications",
@@ -67,6 +75,10 @@
           {
             "label": "Styling",
             "href": "/docs/iOS_style"
+          },
+          {
+            "label": "Custom Layouts",
+            "href": "/docs/ios_custom_layouts"
           },
           {
             "label": "Notifications",
