@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,8 @@
 <meta property="og:url" content="https://diyalog-im.github.io/docs/diyalogWeb_OpenInIFrame">
 <meta property="og:image" content="https://diyalog-im.github.io/img/icon_logo_400h.png">
 <meta name="theme-color" content="#00ADA8">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
 <link rel="canonical" href="https://diyalog-im.github.io/docs/diyalogWeb_OpenInIFrame">
 <link rel="alternate" href="https://diyalog-im.github.io/docs/diyalogWeb_OpenInIFrame" hreflang="en">
 <link rel="alternate" href="https://diyalog-im.github.io/docs/diyalogWeb_OpenInIFrame" hreflang="x-default">
@@ -20,14 +22,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/assets/site/site.css?v=deb01a49">
+<link rel="stylesheet" href="/assets/site/site.css?v=4c178467">
+<link rel="stylesheet" href="/assets/site/kit/motion/motion.css?v=54fb2c67">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script defer src="/assets/site/site.js?v=a93f9d18"></script>
+<script type="module" src="/assets/site/kit/motion/motion.js?v=37f5401f"></script>
 </head>
 <body class="is-docs">
-<a class="skip" href="#main">Skip to main content</a>
 <header class="nav">
   <div class="nav-in">
+    <a class="skip" href="#main">Skip to main content</a>
     <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33">Diyalog</a>
     <nav class="nav-links" aria-label="Primary">
       <a href="/docs/overview" aria-current="page">Docs</a>
@@ -69,7 +73,7 @@
 <p>You can use Diyalog web applications in iframe. In iframe usage, Diyalog application must first check whether the user who opened it is authenticated in the main application. For this, Dyialog needs token-based authentication. First of all, you are expected to generate a token for your user (your customer representative) in the main application where you opened Diyalog in iframe and give us an API with which we can verify this token. You can see the structure of the token verification API that you will give us from the link <a href="/docs/diyalog-required-api-authentication-services#agent-token-verification-service-api">CheckToken</a>.</p><p>You can review the diagram below for the token verification flow.</p><p><img src="/assets/images/AgentAppAuth-66aabf9c4a5833591fefdbd363283dc5.png"></p><h3 id="online-help-diyalog-web-application">Online Help Diyalog Web Application<a class="hash" href="#online-help-diyalog-web-application" aria-label="Link to this section">#</a></h3><p>The following url information can be used to start a Diyalog chat with a customer in an iframe.</p><div class="codeblock"><pre class="code" data-lang="text" tabindex="0"><code>https://&lt;your diyalog webapp server&gt;/app/agentchat.html#/auth?customerId=&lt;canlı yardım için gelen müşteri numarası&gt;&amp;userId=&lt;Çağrı merkezi temsilci sicil numarası&gt;&amp;sessionId=&lt;temsilcinin session idsi&gt;&amp;userName=&lt;Temsilci Ad ve Soyadı&gt;&amp;dlgToken=&lt;temsilcinin login olup olmadığını kontrol etmek için oluşturulan token bilgisi&gt;&amp;isOutbound=&lt;true/false&gt;</code></pre></div><p><strong>Sample url with query parameters:</strong></p><div class="codeblock"><pre class="code" data-lang="text" tabindex="0"><code>https://localhost:3000/app/agentchat.html#/auth?customerId=23373681&amp;userId=45186&amp;sessionId=a221223223232323232323&amp;userName=Ad%20Soyad&amp;dlgToken=a1sasadadadasdasd_dasdqeqwfdfadaa&amp;isOutbound=false</code></pre></div><p><strong>Details of query parameters:</strong></p><div class="table-wrap"><table><thead><tr><th>Field Name</th><th>Type</th><th>Definition</th></tr></thead><tbody><tr><td>customerId</td><td>String</td><td>Customer id to initiate Diyalog chat</td></tr><tr><td>userId</td><td>String</td><td>User id that started the Diyalog chat</td></tr><tr><td>userName</td><td>String</td><td>Name of the that started the Diyalog chat</td></tr><tr><td>sessionId</td><td>String</td><td>Unique id for session that corralated with token and userId</td></tr><tr><td>token</td><td>String</td><td>Token that will be verified by your system in order to be sure about the agent is authentication in the openned Diyalog app as iframe.</td></tr><tr><td>isOutbound</td><td>String</td><td>It is an indicator that shows whether the conversation is outbound or not. Default is false.</td></tr></tbody></table></div>
       </div>
     </article>
-    <nav class="pager" aria-label="Docs"><a class="prev" href="/docs/diyalogWeb_OpenInDiyalogSDKAngularJSApp" rel="prev"><small>Previous</small><b>← How to Use Diyalog Web SDK from My AngularJS Web App</b></a><a class="next" href="/docs/diyalog-required-api-reference-overview" rel="next"><small>Next</small><b>Overview →</b></a></nav>
+    <nav class="pager" aria-label="Docs"><a class="card prev" href="/docs/diyalogWeb_OpenInDiyalogSDKAngularJSApp" rel="prev"><small>Previous</small><b>← How to Use Diyalog Web SDK from My AngularJS Web App</b></a><a class="card next" href="/docs/diyalog-required-api-reference-overview" rel="next"><small>Next</small><b>Overview →</b></a></nav>
   </main>
   <nav class="toc" aria-label="On this page"><h2>On this page</h2><a href="#online-help-diyalog-web-application" class="lv3">Online Help Diyalog Web Application</a></nav>
 </div>
@@ -80,18 +84,20 @@
   </div>
   <ul class="search-results" role="listbox" data-search-results></ul>
 </dialog>
-<footer class="foot">
+<footer class="foot closing">
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33" loading="lazy">Diyalog</a>
-        <p>The healthy way of communication between companies and their customers.</p>
+    <div class="closing__links">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33" loading="lazy">Diyalog</a>
+          <p>The healthy way of communication between companies and their customers.</p>
+        </div>
+        <div class="col"><p class="foot-title">Learn</p><a class="m-link m-link--bare" href="/docs/overview">Docs</a><a class="m-link m-link--bare" href="https://github.com/diyalog-im/diyalog-platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div class="col"><p class="foot-title">Company</p><a class="m-link m-link--bare" href="/aboutus">About Us</a><a class="m-link m-link--bare" href="/contactus">Contact Us</a><a class="m-link m-link--bare" href="/docs/privacy">Privacy and Terms</a></div>
+        <div class="col"><p class="foot-title">Downloads</p><a class="m-link m-link--bare" href="https://play.google.com/store/apps/details?id=im.diyalog.diyalogapp" target="_blank" rel="noopener noreferrer">Android</a><a class="m-link m-link--bare" href="https://apps.apple.com/us/app/dlg-messenger/id1449572267?ls=1" target="_blank" rel="noopener noreferrer">iPhone</a><a class="m-link m-link--bare" href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Web App</a></div>
       </div>
-      <div class="col"><h2>Learn</h2><a href="/docs/overview">Docs</a><a href="https://github.com/diyalog-im/diyalog-platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-      <div class="col"><h2>Company</h2><a href="/aboutus">About Us</a><a href="/contactus">Contact Us</a><a href="/docs/privacy">Privacy and Terms</a></div>
-      <div class="col"><h2>Downloads</h2><a href="https://play.google.com/store/apps/details?id=im.diyalog.diyalogapp" target="_blank" rel="noopener noreferrer">Android</a><a href="https://apps.apple.com/us/app/dlg-messenger/id1449572267?ls=1" target="_blank" rel="noopener noreferrer">iPhone</a><a href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Web App</a></div>
+      <div class="legal"><span>Copyright © 2026 Diyalog. All rights reserved.</span><span><a class="m-link m-link--bare" href="/docs/overview" hreflang="en">English</a> · <a class="m-link m-link--bare" href="/docs/tr/overview" hreflang="tr" lang="tr">Türkçe</a></span></div>
     </div>
-    <div class="legal"><span>Copyright © 2026 Diyalog. All rights reserved.</span><span><a href="/docs/overview" hreflang="en">English</a> · <a href="/docs/tr/overview" hreflang="tr" lang="tr">Türkçe</a></span></div>
   </div>
 </footer>
 </body>

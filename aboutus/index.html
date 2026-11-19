@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,8 @@
 <meta property="og:url" content="https://diyalog-im.github.io/aboutus">
 <meta property="og:image" content="https://diyalog-im.github.io/img/icon_logo_400h.png">
 <meta name="theme-color" content="#00ADA8">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
 <link rel="canonical" href="https://diyalog-im.github.io/aboutus">
 <link rel="alternate" href="https://diyalog-im.github.io/aboutus" hreflang="en">
 <link rel="alternate" href="https://diyalog-im.github.io/aboutus" hreflang="x-default">
@@ -20,14 +22,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/assets/site/site.css?v=deb01a49">
+<link rel="stylesheet" href="/assets/site/site.css?v=4c178467">
+<link rel="stylesheet" href="/assets/site/kit/motion/motion.css?v=54fb2c67">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/site/kit/moments/moments.js"><link rel="modulepreload" href="/assets/site/kit/moments/lib.js"><link rel="modulepreload" href="/assets/site/kit/moments/counter-rolls/moment.js">
+<script type="module" src="/assets/site/kit/moments/moments.js?v=27470269"></script>
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script defer src="/assets/site/site.js?v=a93f9d18"></script>
+<script type="module" src="/assets/site/kit/motion/motion.js?v=37f5401f"></script>
 </head>
-<body class="">
-<a class="skip" href="#main">Skip to main content</a>
+<body class="is-about is-screens">
 <header class="nav">
   <div class="nav-in">
+    <a class="skip" href="#main">Skip to main content</a>
     <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33">Diyalog</a>
     <nav class="nav-links" aria-label="Primary">
       <a href="/docs/overview">Docs</a>
@@ -52,58 +60,71 @@
   </nav>
 </header>
 <main id="main">
-  <header class="wrap page-head">
-    <p class="kicker">Company</p>
-    <h1>About Diyalog</h1>
-    <p class="lead">Diyalog is a commercial messaging platform built by Diyalog Software Technologies Ltd. for companies that want to talk with their customers inside their own apps.</p>
-  </header>
-  <section class="wrap about-grid">
-    <article class="panel brandpanel">
-      <img src="/img/icon_logo_400h.png" alt="Diyalog logo" width="110" height="121">
-      <div>
-        <h2>The platform</h2>
-        <p>We have been building Diyalog for more than five years and keep adding features. It covers how institutions communicate with their customers, and it adapts to each company's needs.</p>
+  <section class="hero" style="--h: 1" data-enter aria-labelledby="hero-h">
+    <div class="wrap hero-wrap">
+      <div class="hero-text">
+        <div>
+          <p class="kicker">About Diyalog</p>
+          <h1 id="hero-h">A messaging platform built for company apps</h1>
+          <p class="lead">Diyalog is a commercial messaging platform from Diyalog Software Technologies Ltd., for companies that want to talk with their customers inside their own apps.</p>
+          <div class="ctas"><a class="btn btn-fill" href="/contactus">Contact us</a></div>
+        </div>
+        <div class="about-panels">
+          <article class="panel brandpanel">
+            <img src="/img/icon_logo_400h.png" alt="Diyalog logo" width="110" height="121">
+            <div>
+              <h2>The platform</h2>
+              <p>We have been building Diyalog for more than five years and keep adding features. It covers how institutions communicate with their customers, and it adapts to each company's needs.</p>
+            </div>
+          </article>
+          <article class="panel">
+            <h2>The team behind it</h2>
+            <p>AYYA is a team with more than twenty years in software, project management and consultancy. We build practical communication products for enterprises.</p>
+          </article>
+        </div>
       </div>
-    </article>
-    <article class="panel">
-      <h2>The team behind it</h2>
-      <p>AYYA is a team with more than twenty years in software, project management and consultancy. We build practical communication products for enterprises.</p>
-    </article>
-  </section>
-  <section class="wrap numbers" aria-label="Key facts">
-    <div class="num"><b>5+</b><span>years building the platform</span></div>
-    <div class="num"><b>20+</b><span>years of team experience</span></div>
-    <div class="num"><b>3</b><span>clients: iOS, Android and Web</span></div>
-  </section>
-  <section class="wrap section section-tight" aria-labelledby="values-h">
-    <p class="kicker">How we work</p>
-    <h2 id="values-h">What we stand for</h2>
-    <div class="values">
-      <div class="value"><h3>Creative</h3><p>New ideas for old communication problems.</p></div>
-      <div class="value"><h3>Pioneering</h3><p>Leading with new ideas in enterprise messaging.</p></div>
-      <div class="value"><h3>Made for you</h3><p>Shaped to each institution, not one size for all.</p></div>
     </div>
   </section>
-  <section class="close" aria-labelledby="close-h">
-    <div>
-      <h2 id="close-h">Let's talk about your project</h2>
-      <p>Tell us what you need. We'll show you how Diyalog fits.</p>
+
+  <section class="section facts" id="how-we-work" style="--h: 1" aria-labelledby="values-h">
+    <div class="wrap">
+      <p class="kicker">How we work</p>
+      <h2 id="values-h">What Diyalog stands for</h2>
+      <div class="numbers" aria-label="Key facts" data-moment="counter-rolls">
+        <div class="num"><b data-count>5+</b><span>years building the platform</span></div>
+        <div class="num"><b data-count>20+</b><span>years of team experience</span></div>
+        <div class="num"><b data-count>3</b><span>clients: iOS, Android and Web</span></div>
+      </div>
+      <div class="values">
+        <div class="value"><h3>Creative</h3><p>New ideas for old communication problems.</p></div>
+        <div class="value"><h3>Pioneering</h3><p>Leading with new ideas in enterprise messaging.</p></div>
+        <div class="value"><h3>Made for you</h3><p>Shaped to each institution, not one size for all.</p></div>
+      </div>
     </div>
-    <div class="ctas"><a class="btn btn-fill" href="/contactus">Contact us</a></div>
   </section>
 </main>
-<footer class="foot">
+
+<footer class="foot closing has-close" aria-labelledby="close-h" style="--h: 1">
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33" loading="lazy">Diyalog</a>
-        <p>The healthy way of communication between companies and their customers.</p>
+    <div class="close">
+  <div class="close-text">
+    <h2 id="close-h">Let's talk about your project</h2>
+    <p>Tell us what you need. We'll show you how Diyalog fits.</p>
+  </div>
+  <div class="ctas"><a class="btn btn-fill" href="/contactus">Contact us</a></div>
+</div>
+    <div class="closing__links">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33" loading="lazy">Diyalog</a>
+          <p>The healthy way of communication between companies and their customers.</p>
+        </div>
+        <div class="col"><p class="foot-title">Learn</p><a class="m-link m-link--bare" href="/docs/overview">Docs</a><a class="m-link m-link--bare" href="https://github.com/diyalog-im/diyalog-platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div class="col"><p class="foot-title">Company</p><a class="m-link m-link--bare" href="/aboutus">About Us</a><a class="m-link m-link--bare" href="/contactus">Contact Us</a><a class="m-link m-link--bare" href="/docs/privacy">Privacy and Terms</a></div>
+        <div class="col"><p class="foot-title">Downloads</p><a class="m-link m-link--bare" href="https://play.google.com/store/apps/details?id=im.diyalog.diyalogapp" target="_blank" rel="noopener noreferrer">Android</a><a class="m-link m-link--bare" href="https://apps.apple.com/us/app/dlg-messenger/id1449572267?ls=1" target="_blank" rel="noopener noreferrer">iPhone</a><a class="m-link m-link--bare" href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Web App</a></div>
       </div>
-      <div class="col"><h2>Learn</h2><a href="/docs/overview">Docs</a><a href="https://github.com/diyalog-im/diyalog-platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-      <div class="col"><h2>Company</h2><a href="/aboutus">About Us</a><a href="/contactus">Contact Us</a><a href="/docs/privacy">Privacy and Terms</a></div>
-      <div class="col"><h2>Downloads</h2><a href="https://play.google.com/store/apps/details?id=im.diyalog.diyalogapp" target="_blank" rel="noopener noreferrer">Android</a><a href="https://apps.apple.com/us/app/dlg-messenger/id1449572267?ls=1" target="_blank" rel="noopener noreferrer">iPhone</a><a href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Web App</a></div>
+      <div class="legal"><span>Copyright © 2026 Diyalog. All rights reserved.</span><span><a class="m-link m-link--bare" href="/docs/overview" hreflang="en">English</a> · <a class="m-link m-link--bare" href="/docs/tr/overview" hreflang="tr" lang="tr">Türkçe</a></span></div>
     </div>
-    <div class="legal"><span>Copyright © 2026 Diyalog. All rights reserved.</span><span><a href="/docs/overview" hreflang="en">English</a> · <a href="/docs/tr/overview" hreflang="tr" lang="tr">Türkçe</a></span></div>
   </div>
 </footer>
 </body>

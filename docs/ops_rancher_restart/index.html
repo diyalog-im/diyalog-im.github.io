@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,8 @@
 <meta property="og:url" content="https://diyalog-im.github.io/docs/ops_rancher_restart">
 <meta property="og:image" content="https://diyalog-im.github.io/img/icon_logo_400h.png">
 <meta name="theme-color" content="#00ADA8">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
 <link rel="canonical" href="https://diyalog-im.github.io/docs/ops_rancher_restart">
 <link rel="alternate" href="https://diyalog-im.github.io/docs/ops_rancher_restart" hreflang="en">
 <link rel="alternate" href="https://diyalog-im.github.io/docs/ops_rancher_restart" hreflang="x-default">
@@ -20,14 +22,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/assets/site/site.css?v=deb01a49">
+<link rel="stylesheet" href="/assets/site/site.css?v=4c178467">
+<link rel="stylesheet" href="/assets/site/kit/motion/motion.css?v=54fb2c67">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script defer src="/assets/site/site.js?v=a93f9d18"></script>
+<script type="module" src="/assets/site/kit/motion/motion.js?v=37f5401f"></script>
 </head>
 <body class="is-docs">
-<a class="skip" href="#main">Skip to main content</a>
 <header class="nav">
   <div class="nav-in">
+    <a class="skip" href="#main">Skip to main content</a>
     <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33">Diyalog</a>
     <nav class="nav-links" aria-label="Primary">
       <a href="/docs/overview" aria-current="page">Docs</a>
@@ -69,7 +73,7 @@
 <h2 id="dialog-server-application---rancher-16-restart-procedure">Dialog Server Application - Rancher 1.6 Restart Procedure<a class="hash" href="#dialog-server-application---rancher-16-restart-procedure" aria-label="Link to this section">#</a></h2><p>If unexpected errors occur in Dialog Server based on Rancher 1.6, the server application should be restarted by following the procedure.</p><ol><li><p>First, you must connect to the management interface of Rancher 1.6 on your system and select <strong>Dialog</strong> service under <strong>&quot;Stacks&quot; -&gt; &quot;User&quot;</strong>.</p></li><li><p>Due to the load on the system, problems may occur during restart. To prevent this, you must first stop the <strong>dialogue-server-lb</strong> service. To stop, <strong>Stop</strong> should be selected as shown in the following screen.</p><p><img alt="stop-lb" src="/assets/images/diyalog-server-lb-stop-19b8aa9cd0cc76c1082c9b82e015d5cb.png"></p><p>The Rancher user interface will wait for confirmation from you.</p><p><img alt="stop-lb1" src="/assets/images/diyalog-server-lb-stop1-97e10fa20e1c70dd59201e884dbfe632.png"></p><p>When the service stops, it appears as <strong>Inactive</strong>. At this stage there is no load on the <strong>dialogue-server</strong> service.</p><p><img alt="stop-lb2" src="/assets/images/diyalog-server-lb-stop2-d19a852167a47cc9c0f421b3ea2c623a.png"></p></li><li><p>After the load on the application is stopped, the <strong>dialog-server</strong> service opens. </p><p><img alt="scale-server1" src="/assets/images/diyalog-server-service1-3a1aaddfb77193521a2f135d75c54d23.png"></p></li><li><p>Using <strong>&quot;Scale&quot;</strong> option, the number of containers is reduced to <strong>1</strong>.</p><p><img alt="scale-server2" src="/assets/images/diyalog-server-service2-aa6a26b162bdeb76e809bdec8173d374.png"></p></li><li><p>Once all containers have been closed, except for one last container, the last remaining container should be stoped by selecting <strong>stop</strong>.</p><p><img alt="scale-server3" src="/assets/images/diyalog-server-service3-4c6b7a0aa3502f27c61b4bfb72e39773.png"></p></li><li><p>After the last container is stopped, the system will automatically start a new one.</p><p><img alt="scale-server4" src="/assets/images/diyalog-server-service4-926c8418d59343b0636e3a9a17c1341b.png"></p></li><li><p>After opening the first container, wait for <strong>15-20 seconds</strong> and increase the <strong>Scale</strong> field one by one. The point to note here is that each new container should be added at intervals of 15-20 seconds. The system must be scale up to the <strong>8</strong> container. </p><p><img alt="scale-server5" src="/assets/images/diyalog-server-service5-dc7556230a1a7963102121ea39fccabd.png"></p><p><img alt="scale-server6" src="/assets/images/diyalog-server-service6-f53f3585a2af4813adbf8d383d990038.png"></p><p><img alt="scale-server7" src="/assets/images/diyalog-server-service7-9045c562920fc59b809a48a5d20157a2.png"></p></li><li><p>After starting <strong>dialogue-server</strong> service with 8 container, <strong>dialogue-server-lb</strong> service is activated again to load the system.</p><p><img alt="start-lb1" src="/assets/images/diyalog-server-lb-start1-4805cb23746afd69a39913ad42c06e92.png"></p><p><strong>diyalog-server-lb</strong> is activating.</p><p><img alt="start-lb2" src="/assets/images/diyalog-server-lb-start2-b5b762c708672147b3a743c1ad3a565a.png"></p><p>When <strong>dialogue-server-lb</strong> is activated, the <strong>dialogue-server</strong> service will start to load and run.</p><p><img alt="start-lb3" src="/assets/images/diyalog-server-lb-start3-17c8c81a84635bd733448ddb3d288aac.png"></p></li></ol>
       </div>
     </article>
-    <nav class="pager" aria-label="Docs"><a class="prev" href="/docs/diyalog-simplepush-api-notificationstatusofuser" rel="prev"><small>Previous</small><b>← notificationstatusofuser</b></a><a class="next" href="/docs/privacy" rel="next"><small>Next</small><b>Diyalog (dlg) Messenger Legal Info →</b></a></nav>
+    <nav class="pager" aria-label="Docs"><a class="card prev" href="/docs/diyalog-simplepush-api-notificationstatusofuser" rel="prev"><small>Previous</small><b>← notificationstatusofuser</b></a><a class="card next" href="/docs/privacy" rel="next"><small>Next</small><b>Diyalog (dlg) Messenger Legal Info →</b></a></nav>
   </main>
   <nav class="toc" aria-label="On this page"><h2>On this page</h2><a href="#dialog-server-application---rancher-16-restart-procedure" class="lv2">Dialog Server Application - Rancher 1.6 Restart Procedure</a></nav>
 </div>
@@ -80,18 +84,20 @@
   </div>
   <ul class="search-results" role="listbox" data-search-results></ul>
 </dialog>
-<footer class="foot">
+<footer class="foot closing">
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33" loading="lazy">Diyalog</a>
-        <p>The healthy way of communication between companies and their customers.</p>
+    <div class="closing__links">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33" loading="lazy">Diyalog</a>
+          <p>The healthy way of communication between companies and their customers.</p>
+        </div>
+        <div class="col"><p class="foot-title">Learn</p><a class="m-link m-link--bare" href="/docs/overview">Docs</a><a class="m-link m-link--bare" href="https://github.com/diyalog-im/diyalog-platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div class="col"><p class="foot-title">Company</p><a class="m-link m-link--bare" href="/aboutus">About Us</a><a class="m-link m-link--bare" href="/contactus">Contact Us</a><a class="m-link m-link--bare" href="/docs/privacy">Privacy and Terms</a></div>
+        <div class="col"><p class="foot-title">Downloads</p><a class="m-link m-link--bare" href="https://play.google.com/store/apps/details?id=im.diyalog.diyalogapp" target="_blank" rel="noopener noreferrer">Android</a><a class="m-link m-link--bare" href="https://apps.apple.com/us/app/dlg-messenger/id1449572267?ls=1" target="_blank" rel="noopener noreferrer">iPhone</a><a class="m-link m-link--bare" href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Web App</a></div>
       </div>
-      <div class="col"><h2>Learn</h2><a href="/docs/overview">Docs</a><a href="https://github.com/diyalog-im/diyalog-platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-      <div class="col"><h2>Company</h2><a href="/aboutus">About Us</a><a href="/contactus">Contact Us</a><a href="/docs/privacy">Privacy and Terms</a></div>
-      <div class="col"><h2>Downloads</h2><a href="https://play.google.com/store/apps/details?id=im.diyalog.diyalogapp" target="_blank" rel="noopener noreferrer">Android</a><a href="https://apps.apple.com/us/app/dlg-messenger/id1449572267?ls=1" target="_blank" rel="noopener noreferrer">iPhone</a><a href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Web App</a></div>
+      <div class="legal"><span>Copyright © 2026 Diyalog. All rights reserved.</span><span><a class="m-link m-link--bare" href="/docs/overview" hreflang="en">English</a> · <a class="m-link m-link--bare" href="/docs/tr/overview" hreflang="tr" lang="tr">Türkçe</a></span></div>
     </div>
-    <div class="legal"><span>Copyright © 2026 Diyalog. All rights reserved.</span><span><a href="/docs/overview" hreflang="en">English</a> · <a href="/docs/tr/overview" hreflang="tr" lang="tr">Türkçe</a></span></div>
   </div>
 </footer>
 </body>

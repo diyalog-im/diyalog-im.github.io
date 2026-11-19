@@ -96,9 +96,9 @@ def header(active):
         cur = ' aria-current="page"' if key == active else ""
         return '<a href="%s"%s>%s</a>' % (href, cur, label)
 
-    return """<a class="skip" href="#main">Skip to main content</a>
-<header class="nav">
+    return """<header class="nav">
   <div class="nav-in">
+    <a class="skip" href="#main">Skip to main content</a>
     <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33">Diyalog</a>
     <nav class="nav-links" aria-label="Primary">
       %s
@@ -127,32 +127,40 @@ def header(active):
         GITHUB, EXT, WEB_APP, EXT)
 
 
-def footer():
-    return """<footer class="foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33" loading="lazy">Diyalog</a>
-        <p>The healthy way of communication between companies and their customers.</p>
+def footer(close=""):
+    """The site footer. A page with a close (its fragment's part after <!--close-->) gets one closing
+    screen: the close in row 1, the links and legal line in row 2 (tasteskill footer.closing)."""
+    row1 = '\n    %s' % close.strip() if close else ""
+    attrs = ' aria-labelledby="close-h" style="--h: 1"' if close else ""
+    return """<footer class="foot closing%(cls)s"%(attrs)s>
+  <div class="wrap">%(row1)s
+    <div class="closing__links">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33" loading="lazy">Diyalog</a>
+          <p>The healthy way of communication between companies and their customers.</p>
+        </div>
+        <div class="col"><p class="foot-title">Learn</p><a class="m-link m-link--bare" href="/docs/overview">Docs</a><a class="m-link m-link--bare" href="%(gh)s" %(ext)s>GitHub</a></div>
+        <div class="col"><p class="foot-title">Company</p><a class="m-link m-link--bare" href="/aboutus">About Us</a><a class="m-link m-link--bare" href="/contactus">Contact Us</a><a class="m-link m-link--bare" href="/docs/privacy">Privacy and Terms</a></div>
+        <div class="col"><p class="foot-title">Downloads</p><a class="m-link m-link--bare" href="%(play)s" %(ext)s>Android</a><a class="m-link m-link--bare" href="%(ios)s" %(ext)s>iPhone</a><a class="m-link m-link--bare" href="%(web)s" %(ext)s>Web App</a></div>
       </div>
-      <div class="col"><h2>Learn</h2><a href="/docs/overview">Docs</a><a href="%(gh)s" %(ext)s>GitHub</a></div>
-      <div class="col"><h2>Company</h2><a href="/aboutus">About Us</a><a href="/contactus">Contact Us</a><a href="/docs/privacy">Privacy and Terms</a></div>
-      <div class="col"><h2>Downloads</h2><a href="%(play)s" %(ext)s>Android</a><a href="%(ios)s" %(ext)s>iPhone</a><a href="%(web)s" %(ext)s>Web App</a></div>
+      <div class="legal"><span>Copyright © 2026 Diyalog. All rights reserved.</span><span><a class="m-link m-link--bare" href="/docs/overview" hreflang="en">English</a> · <a class="m-link m-link--bare" href="/docs/tr/overview" hreflang="tr" lang="tr">Türkçe</a></span></div>
     </div>
-    <div class="legal"><span>Copyright © 2026 Diyalog. All rights reserved.</span><span><a href="/docs/overview" hreflang="en">English</a> · <a href="/docs/tr/overview" hreflang="tr" lang="tr">Türkçe</a></span></div>
   </div>
-</footer>""" % {"gh": GITHUB, "ext": EXT, "play": PLAY, "ios": APP_STORE, "web": WEB_APP}
+</footer>""" % {"gh": GITHUB, "ext": EXT, "play": PLAY, "ios": APP_STORE, "web": WEB_APP,
+                "cls": " has-close" if close else "", "attrs": attrs, "row1": row1}
 
 
 def layout(*, path, title, description, body, active="", lang="en", body_class="", canonical=True):
     url = SITE + path
+    main_part, _, close = body.partition("<!--close-->")
     full_title = BRAND if title is None else "%s | %s" % (title, BRAND)
     canon = ""
     if canonical:
         canon = ('<link rel="canonical" href="%s">\n<link rel="alternate" href="%s" hreflang="%s">\n'
                  '<link rel="alternate" href="%s" hreflang="x-default">\n') % (url, url, lang, url)
     return """<!doctype html>
-<html lang="%(lang)s">
+<html lang="%(lang)s" data-type="software" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -164,6 +172,8 @@ def layout(*, path, title, description, body, active="", lang="en", body_class="
 <meta property="og:url" content="%(url)s">
 <meta property="og:image" content="%(site)s/img/icon_logo_400h.png">
 <meta name="theme-color" content="#00ADA8">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
 %(canon)s<link rel="icon" href="/img/favicon.png">
 <link rel="alternate" type="application/rss+xml" href="/blog/rss.xml" title="Diyalog - Dlg Messenger Blog RSS Feed">
 <link rel="alternate" type="application/atom+xml" href="/blog/atom.xml" title="Diyalog - Dlg Messenger Blog Atom Feed">
@@ -171,8 +181,10 @@ def layout(*, path, title, description, body, active="", lang="en", body_class="
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="%(css)s">
-<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="stylesheet" href="%(mcss)s">
+%(extra)s<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script defer src="%(js)s"></script>
+<script type="module" src="%(mjs)s"></script>
 </head>
 <body class="%(bclass)s">
 %(header)s
@@ -183,8 +195,33 @@ def layout(*, path, title, description, body, active="", lang="en", body_class="
 """ % {
         "lang": lang, "title": esc(full_title), "desc": esc(description), "url": url, "site": SITE,
         "canon": canon, "css": asset_url("/assets/site/site.css"), "js": asset_url("/assets/site/site.js"),
-        "bclass": body_class, "header": header(active), "body": body, "footer": footer(),
+        "mcss": asset_url(KIT + "motion/motion.css"), "mjs": asset_url(KIT + "motion/motion.js"),
+        "extra": kit_head(body),
+        "bclass": body_class, "header": header(active), "body": main_part, "footer": footer(close),
     }
+
+
+KIT = "/assets/site/kit/"
+
+
+def kit_head(body):
+    """Head lines for the motion kit parts a page uses (tasteskill: motion.md, moments.md, diagrams.md)."""
+    out = []
+    if "data-enter" in body:
+        # the hero's words wait for motion.js instead of flashing; 700ms safety mark
+        out.append("<script>document.documentElement.classList.add('m-enter');"
+                   "setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>")
+    moments = sorted(set(re.findall(r'data-moment="([a-z-]+)"', body)))
+    if moments:
+        out.append("<script>document.documentElement.classList.add('mo-js');"
+                   "setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>")
+        pre = [KIT + "moments/moments.js", KIT + "moments/lib.js"] + [KIT + "moments/%s/moment.js" % m for m in moments]
+        out.append("".join('<link rel="modulepreload" href="%s">' % p for p in pre))
+        out.append('<script type="module" src="%s"></script>' % asset_url(KIT + "moments/moments.js"))
+    if "data-diagram" in body:
+        out.append('<link rel="stylesheet" href="%s">' % asset_url(KIT + "diagrams/diagram.css"))
+        out.append('<script type="module" src="%s"></script>' % asset_url(KIT + "diagrams/mount.js"))
+    return "".join(line + "\n" for line in out)
 
 
 # ---------------------------------------------------------------- pages
@@ -313,7 +350,7 @@ def render_doc(doc, docs, sidebar):
         link = doc.get(key)
         if link:
             arrow_l, arrow_r = ("← ", "") if key == "prev" else ("", " →")
-            pager.append('<a class="%s" href="%s" rel="%s"><small>%s</small><b>%s%s%s</b></a>' % (
+            pager.append('<a class="card %s" href="%s" rel="%s"><small>%s</small><b>%s%s%s</b></a>' % (
                 cls, link["href"], key, ui[key], arrow_l, esc(link["label"]), arrow_r))
         else:
             pager.append('<span class="%s" aria-hidden="true"></span>' % cls)

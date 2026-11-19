@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,8 @@
 <meta property="og:url" content="https://diyalog-im.github.io/docs/iOS_TokenBaseAuthentication">
 <meta property="og:image" content="https://diyalog-im.github.io/img/icon_logo_400h.png">
 <meta name="theme-color" content="#00ADA8">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
 <link rel="canonical" href="https://diyalog-im.github.io/docs/iOS_TokenBaseAuthentication">
 <link rel="alternate" href="https://diyalog-im.github.io/docs/iOS_TokenBaseAuthentication" hreflang="en">
 <link rel="alternate" href="https://diyalog-im.github.io/docs/iOS_TokenBaseAuthentication" hreflang="x-default">
@@ -20,14 +22,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/assets/site/site.css?v=deb01a49">
+<link rel="stylesheet" href="/assets/site/site.css?v=4c178467">
+<link rel="stylesheet" href="/assets/site/kit/motion/motion.css?v=54fb2c67">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script defer src="/assets/site/site.js?v=a93f9d18"></script>
+<script type="module" src="/assets/site/kit/motion/motion.js?v=37f5401f"></script>
 </head>
 <body class="is-docs">
-<a class="skip" href="#main">Skip to main content</a>
 <header class="nav">
   <div class="nav-in">
+    <a class="skip" href="#main">Skip to main content</a>
     <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33">Diyalog</a>
     <nav class="nav-links" aria-label="Primary">
       <a href="/docs/overview" aria-current="page">Docs</a>
@@ -156,7 +160,7 @@ It will contain userInfo as below:</p><ul><li>ApplicationUserID</li><li>AuthID</
 }</code></pre></div><p>In cases where activation fails, the following errorCode and errorMsg values ​​are returned.</p><div class="table-wrap"><table><thead><tr><th>errorCode</th><th>errorMsg (English)</th><th>errorMsg (Turkish)</th><th>Meaning</th></tr></thead><tbody><tr><td>DLGEXCPINP_DVCID</td><td>You must need to pass deviceId.</td><td>deviceId parametresi dolu olmalıdır.</td><td>You did not provide the deviceId parameter to the method correctly.</td></tr><tr><td>DLGEXCPINP_CSTID</td><td>You must need to pass customer Id.</td><td>customerId parametresi dolu olmalıdır.</td><td>You did not provide the customerId parameter to the method correctly.</td></tr><tr><td>DLGEXCPINP_CSTNM</td><td>You must need to pass customer name.</td><td>customerName parametresi dolu olmalıdır.</td><td>You did not provide the customerName parameter to the method correctly.</td></tr><tr><td>DLGEXCPINP_TKN</td><td>You must need to pass diyalog token.</td><td>diyalogToken parametresi dolu olmalıdır.</td><td>You did not provide the diyalogToken parameter to the method correctly.</td></tr><tr><td>DLGEXCPSRV_INVLDNM</td><td>Customer id is invalid.</td><td>Müşteri no hatalı</td><td>Customer Id is not found in the system.</td></tr><tr><td>DLGEXCPSRV_FRBDNCST</td><td>Forbidden customer.</td><td>Yasaklı müşteri.</td><td>Provided customer is forbidden to use Diyalog.</td></tr><tr><td>DLGEXCPSRV_TXHSHEXP</td><td>transactionHash has expired.</td><td>transactionHash bilgisinin süresi geçmiş.</td><td>This error occurs if the internal transaction hash information created in the Diyalog system has been used before. This error may occur when the same activation request is called more than once. It is not expected to occur.</td></tr><tr><td>DLGEXCPSRV_TKNNOTVLD</td><td>dlgToken is not validated by auth server.</td><td>dlgToken otorizasyon sunucusu tarafından doğrulanmadı.</td><td>This error occurs when your token is not verified by the token verification service.</td></tr><tr><td>DLGEXCPSRV_AUTHSRVERR</td><td>Internal failure in Auth server.</td><td>Otorizasyon sunucusu internal hata.</td><td>This error indicates that an internal server error response returned from your token verification service.</td></tr><tr><td>DLGEXCPSRV_BADREQ</td><td>The request rejected by auth server.</td><td>Otorizasyon sunucusu isteği kabul etmedi.</td><td>This error indicates that an bad request response was returned from your token verification service.</td></tr><tr><td>DLGEXCPSRV_TKNEXP</td><td>dlgToken is expired.</td><td>dlgToken süresi dolmuş</td><td>This error is the error code returned by your token verification service when the token has expired.</td></tr><tr><td>DLGEXCPSRV_TKNINVLD</td><td>dlgToken is invalid.</td><td>Geçersiz dlgToken.</td><td>Token is not validated by your token verification service.</td></tr><tr><td>DLGEXCPSRV_DVCIDINVLD</td><td>Invalid device id.</td><td>Geçersiz cihaz id.</td><td>Device id is not found by your token verification service.</td></tr><tr><td>DLGEXCPSRV_SIDINVLD</td><td>Invalid session id.</td><td>Geçersiz session id.</td><td>Session Id is not found by your token verification service.</td></tr><tr><td>DLGEXCPSRV_AUTHSRVINACC</td><td>Token authorisation server is not accessible.</td><td>Token otorizasyon sunucusuna erişim yok.</td><td>Your token verification service is not responding.</td></tr><tr><td>DLGEXCPSRV_INTERR</td><td>message in RpcException</td><td>message in RpcException</td><td>This is rpc exception of the the Diyalog Server.</td></tr><tr><td>DLGEXCPINP_SESID</td><td>You must need to pass session Id.</td><td>Oturum kimliğini geçmeniz gerekiyor.</td><td>You did not provide the sessionId parameter to the method correctly.</td></tr><tr><td>DLGEXCPINP_USRID</td><td>You must need to pass user Id.</td><td>Kullanıcı kimliğini geçmeniz gerekiyor.</td><td>You did not provide the userId parameter to the method correctly.</td></tr><tr><td>DLGEXCPINP_USRNM</td><td>You must need to pass user name.</td><td>Kullanıcı adını geçmeniz gerekiyor.</td><td>You did not provide the userName parameter to the method correctly.</td></tr><tr><td>DLGEXCPSRV_CONNERR</td><td>Unable to connect.</td><td>Unable to connect. Please check that you are connected to the Internet.</td><td>This error occurs when Diyalog SDK is not connected to the Diyalog server due to network or endpoint configuration error.</td></tr></tbody></table></div>
       </div>
     </article>
-    <nav class="pager" aria-label="Docs"><a class="prev" href="/docs/ios_online_help" rel="prev"><small>Previous</small><b>← Starting Online Help</b></a><a class="next" href="/docs/cordova_HowToUseCordova" rel="next"><small>Next</small><b>Details steps to add DiyalogSDK Cordova plugin to ionic application →</b></a></nav>
+    <nav class="pager" aria-label="Docs"><a class="card prev" href="/docs/ios_online_help" rel="prev"><small>Previous</small><b>← Starting Online Help</b></a><a class="card next" href="/docs/cordova_HowToUseCordova" rel="next"><small>Next</small><b>Details steps to add DiyalogSDK Cordova plugin to ionic application →</b></a></nav>
   </main>
   <nav class="toc" aria-label="On this page"><h2>On this page</h2><a href="#domain-customer-user" class="lv3">DOMAIN CUSTOMER USER</a><a href="#domain-staff-user" class="lv3">DOMAIN STAFF USER</a><a href="#get-active-sessions" class="lv3">Get Active sessions</a><a href="#messaging-from-specific-user" class="lv3">Messaging from specific User</a><a href="#tokenautherror" class="lv3">TokenAuthError</a></nav>
 </div>
@@ -167,18 +171,20 @@ It will contain userInfo as below:</p><ul><li>ApplicationUserID</li><li>AuthID</
   </div>
   <ul class="search-results" role="listbox" data-search-results></ul>
 </dialog>
-<footer class="foot">
+<footer class="foot closing">
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33" loading="lazy">Diyalog</a>
-        <p>The healthy way of communication between companies and their customers.</p>
+    <div class="closing__links">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33" loading="lazy">Diyalog</a>
+          <p>The healthy way of communication between companies and their customers.</p>
+        </div>
+        <div class="col"><p class="foot-title">Learn</p><a class="m-link m-link--bare" href="/docs/overview">Docs</a><a class="m-link m-link--bare" href="https://github.com/diyalog-im/diyalog-platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div class="col"><p class="foot-title">Company</p><a class="m-link m-link--bare" href="/aboutus">About Us</a><a class="m-link m-link--bare" href="/contactus">Contact Us</a><a class="m-link m-link--bare" href="/docs/privacy">Privacy and Terms</a></div>
+        <div class="col"><p class="foot-title">Downloads</p><a class="m-link m-link--bare" href="https://play.google.com/store/apps/details?id=im.diyalog.diyalogapp" target="_blank" rel="noopener noreferrer">Android</a><a class="m-link m-link--bare" href="https://apps.apple.com/us/app/dlg-messenger/id1449572267?ls=1" target="_blank" rel="noopener noreferrer">iPhone</a><a class="m-link m-link--bare" href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Web App</a></div>
       </div>
-      <div class="col"><h2>Learn</h2><a href="/docs/overview">Docs</a><a href="https://github.com/diyalog-im/diyalog-platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-      <div class="col"><h2>Company</h2><a href="/aboutus">About Us</a><a href="/contactus">Contact Us</a><a href="/docs/privacy">Privacy and Terms</a></div>
-      <div class="col"><h2>Downloads</h2><a href="https://play.google.com/store/apps/details?id=im.diyalog.diyalogapp" target="_blank" rel="noopener noreferrer">Android</a><a href="https://apps.apple.com/us/app/dlg-messenger/id1449572267?ls=1" target="_blank" rel="noopener noreferrer">iPhone</a><a href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Web App</a></div>
+      <div class="legal"><span>Copyright © 2026 Diyalog. All rights reserved.</span><span><a class="m-link m-link--bare" href="/docs/overview" hreflang="en">English</a> · <a class="m-link m-link--bare" href="/docs/tr/overview" hreflang="tr" lang="tr">Türkçe</a></span></div>
     </div>
-    <div class="legal"><span>Copyright © 2026 Diyalog. All rights reserved.</span><span><a href="/docs/overview" hreflang="en">English</a> · <a href="/docs/tr/overview" hreflang="tr" lang="tr">Türkçe</a></span></div>
   </div>
 </footer>
 </body>

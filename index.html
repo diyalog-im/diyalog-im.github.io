@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,8 @@
 <meta property="og:url" content="https://diyalog-im.github.io/">
 <meta property="og:image" content="https://diyalog-im.github.io/img/icon_logo_400h.png">
 <meta name="theme-color" content="#00ADA8">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
 <link rel="canonical" href="https://diyalog-im.github.io/">
 <link rel="alternate" href="https://diyalog-im.github.io/" hreflang="en">
 <link rel="alternate" href="https://diyalog-im.github.io/" hreflang="x-default">
@@ -20,14 +22,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/assets/site/site.css?v=deb01a49">
+<link rel="stylesheet" href="/assets/site/site.css?v=4c178467">
+<link rel="stylesheet" href="/assets/site/kit/motion/motion.css?v=54fb2c67">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/site/kit/moments/moments.js"><link rel="modulepreload" href="/assets/site/kit/moments/lib.js"><link rel="modulepreload" href="/assets/site/kit/moments/marquee-row/moment.js">
+<script type="module" src="/assets/site/kit/moments/moments.js?v=27470269"></script>
+<link rel="stylesheet" href="/assets/site/kit/diagrams/diagram.css?v=77452243">
+<script type="module" src="/assets/site/kit/diagrams/mount.js?v=2c253f09"></script>
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script defer src="/assets/site/site.js?v=a93f9d18"></script>
+<script type="module" src="/assets/site/kit/motion/motion.js?v=37f5401f"></script>
 </head>
-<body class="is-home">
-<a class="skip" href="#main">Skip to main content</a>
+<body class="is-home is-screens">
 <header class="nav">
   <div class="nav-in">
+    <a class="skip" href="#main">Skip to main content</a>
     <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33">Diyalog</a>
     <nav class="nav-links" aria-label="Primary">
       <a href="/docs/overview">Docs</a>
@@ -52,139 +62,167 @@
   </nav>
 </header>
 <main id="main">
-  <section class="wrap hero">
+  <section class="hero" style="--h: 1" data-enter aria-labelledby="hero-h">
+    <div class="wrap hero-wrap">
+    <div class="hero-text">
     <div>
-      <p class="kicker rise">Diyalog messaging platform</p>
-      <h1 class="rise d2">The healthy way of <br><em>communication</em></h1>
-      <p class="lead rise d3">Messaging for your company's own apps, from the screen your customer taps to the server you run.</p>
-      <div class="ctas rise d3">
+      <p class="kicker">Diyalog messaging platform</p>
+      <h1 id="hero-h">The healthy way of <br><em>communication</em></h1>
+      <p class="lead">Messaging for your company's own apps, from the screen your customer taps to the server you run.</p>
+      <div class="ctas">
         <a class="btn btn-fill" href="/docs/overview">Get Started</a>
         <a class="btn btn-line" href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Try Web App ↗</a>
       </div>
-      <p class="hero-meta rise d3"><b>iOS, Android and Web</b> clients, plus SDKs and a REST API.</p>
+      <p class="hero-meta"><b>iOS, Android and Web</b> clients, plus SDKs and a REST API.</p>
     </div>
-    <div class="showcase rise d2" role="img" aria-label="Preview of a Diyalog customer support chat with an order update and quick replies">
-      <div class="console" aria-hidden="true">
+    <div class="showcase" data-enter-media data-ui-pause-host>
+      <div class="showcase-art" role="img" aria-label="Preview of a Diyalog customer support chat with an order update and quick replies">
+      <div class="console">
         <div class="console-head">
           <div class="avatar">AY</div>
           <div><strong>Customer Support</strong><span>Selin · Sales Advisor</span></div>
           <span class="live">Online</span>
         </div>
-        <div class="thread">
+        <div class="thread" data-m-loop>
           <div class="msg in">Hi, I'd like to check my order status.<small>10:52</small></div>
           <div class="msg out">Sure! Here's your latest order.<small>10:53 ✓✓</small></div>
           <div class="rich">
             <div class="rich-body"><b>Order #48213</b><span>Shipped · Arrives Thursday</span></div>
-            <div class="quick"><span>Track package</span><span>Change address</span><span>Talk to agent</span></div>
+            <div class="quick"><span class="tap">Track package</span><span>Change address</span><span>Talk to agent</span></div>
           </div>
-          <div class="typing"><i></i><i></i><i></i></div>
         </div>
       </div>
-      <div class="notif" aria-hidden="true">
+      <div class="notif">
         <img src="/img/icon_logo_400h.png" alt="" width="26" height="28">
         <div><b>New message</b>Your order has shipped</div>
       </div>
-      <img class="phone-shot" src="/img/one_to_one.png" alt="" width="350" height="493">
+      <span class="phone-frame"><img class="phone-shot" src="/img/single-iphone.png" alt="" width="476" height="1000" decoding="async"></span>
+      </div>
     </div>
-  </section>
-  <div class="wrap platforms" aria-label="Platforms">
-    <p>Runs on</p>
-    <span>iOS</span><span>Android</span><span>Web</span><span>Cordova</span><span>Web SDK</span><span>REST API</span>
-  </div>
-
-  <section class="wrap section" aria-labelledby="features-h">
-    <p class="kicker">Features</p>
-    <h2 id="features-h">Everything a customer conversation needs</h2>
-    <p class="intro">DLG covers the frontend and the backend, so your apps can talk to customers without sending them to another messenger.</p>
-    <div class="features">
-      <article class="feature"><div class="ico"><img src="/img/feature_1.png" alt="" width="34" height="34" loading="lazy"></div><div><h3>Always reachable</h3><p>Messages reach every device. If someone is offline, nothing is lost.</p></div></article>
-      <article class="feature"><div class="ico"><img src="/img/feature_2.png" alt="" width="34" height="34" loading="lazy"></div><div><h3>One-to-one or group</h3><p>Direct chats with customers, or announcements to whole groups.</p></div></article>
-      <article class="feature"><div class="ico"><img src="/img/feature_3.png" alt="" width="34" height="34" loading="lazy"></div><div><h3>Push notifications</h3><p>iOS and Android alerts so customers see it and act right away.</p></div></article>
-      <article class="feature"><div class="ico"><img src="/img/feature_4.png" alt="" width="34" height="34" loading="lazy"></div><div><h3>Every message type</h3><p>Text, photo, video, voice, location, documents and files.</p></div></article>
-      <article class="feature"><div class="ico"><img src="/img/feature_6.png" alt="" width="34" height="34" loading="lazy"></div><div><h3>SDK and API</h3><p>Put messaging inside the apps and CRM you already run.</p></div></article>
-      <article class="feature"><div class="ico"><img src="/img/feature_5.png" alt="" width="34" height="34" loading="lazy"></div><div><h3>ChatBot</h3><p>Automated answers with Turkish NLP, in the same thread.</p></div></article>
+    </div>
+    <div class="platforms" aria-label="Platforms">
+      <p>Runs on</p>
+      <span>iOS</span><span>Android</span><span>Web</span><span>Cordova</span><span>Web SDK</span><span>REST API</span>
+    </div>
     </div>
   </section>
 
-  <section class="wrap section" aria-labelledby="paths-h">
-    <p class="kicker">Two ways in</p>
-    <h2 id="paths-h">Start where you are</h2>
-    <p class="intro">Developers go straight to the docs. Everyone else can try the product in the browser.</p>
-    <div class="paths">
-      <div class="path dev">
-        <h3>I'm building an app</h3>
-        <p>Add Diyalog to your mobile or web app with an SDK, or connect your systems over the API.</p>
-        <ul class="linklist">
-          <li><a href="/docs/android_getting_started">Android SDK <span>Kotlin / Java</span></a></li>
-          <li><a href="/docs/iOS_getting_started">iOS SDK <span>Swift</span></a></li>
-          <li><a href="/docs/diyalogWeb_WebSdk">Web SDK <span>JavaScript, iframe</span></a></li>
-          <li><a href="/docs/diyalog-messaging-api-overview">Messaging API <span>REST, webhooks</span></a></li>
+  <section class="section" id="features" style="--h: 1" aria-labelledby="features-h">
+    <div class="wrap">
+      <p class="kicker">Features</p>
+      <h2 id="features-h">Everything a customer conversation needs</h2>
+      <p class="intro">DLG covers the frontend and the backend, so your apps can talk to customers without sending them to another messenger.</p>
+      <div class="features-split">
+        <ul class="feature-list">
+          <li class="feature-item"><span class="ico"><img src="/img/feature_1.png" alt="" width="34" height="34" loading="lazy"></span><div><h3>Delivery to every device</h3><p>Messages reach every device. If someone is offline, nothing is lost.</p></div></li>
+          <li class="feature-item"><span class="ico"><img src="/img/feature_2.png" alt="" width="34" height="34" loading="lazy"></span><div><h3>Direct and group messaging</h3><p>Direct chats with customers, or announcements to whole groups.</p></div></li>
+          <li class="feature-item"><span class="ico"><img src="/img/feature_3.png" alt="" width="34" height="34" loading="lazy"></span><div><h3>iOS and Android push</h3><p>iOS and Android alerts so customers see it and act right away.</p></div></li>
+          <li class="feature-item"><span class="ico"><img src="/img/feature_4.png" alt="" width="34" height="34" loading="lazy"></span><div><h3>Media, files and location</h3><p>Text, photo, video, voice, location, documents and files.</p></div></li>
+          <li class="feature-item"><span class="ico"><img src="/img/feature_6.png" alt="" width="34" height="34" loading="lazy"></span><div><h3>SDKs and a REST API</h3><p>Put messaging inside the apps and CRM you already run.</p></div></li>
+          <li class="feature-item"><span class="ico"><img src="/img/feature_5.png" alt="" width="34" height="34" loading="lazy"></span><div><h3>ChatBot messaging in Turkish</h3><p>Automated answers in the same thread as your team.</p></div></li>
         </ul>
-        <div class="ctas"><a class="btn btn-fill" href="/docs/overview">Read the docs</a></div>
-      </div>
-      <div class="path">
-        <h3>I want to see the product</h3>
-        <p>Open DLG Messenger on the web, or install it on your phone.</p>
-        <ul class="linklist">
-          <li><a href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Web App <span>Opens in browser ↗</span></a></li>
-          <li><a href="https://apps.apple.com/us/app/dlg-messenger/id1449572267?ls=1" target="_blank" rel="noopener noreferrer">iPhone <span>App Store ↗</span></a></li>
-          <li><a href="https://play.google.com/store/apps/details?id=im.diyalog.diyalogapp" target="_blank" rel="noopener noreferrer">Android <span>Google Play ↗</span></a></li>
-        </ul>
-        <div class="ctas"><a class="btn btn-line" href="/contactus">Talk to sales</a></div>
+        <div class="features-shot"><img src="/img/accessibility.png" alt="Diyalog on a desktop, a laptop, a tablet and a phone" width="700" height="475" loading="lazy"></div>
       </div>
     </div>
   </section>
 
-  <section class="wrap section stories" aria-label="Product highlights">
-    <article class="story">
-      <div class="shot"><img src="/img/one_to_one.png" alt="One-to-one chat on iPhone" width="350" height="493" loading="lazy"></div>
-      <div>
-        <span class="tag">Reach</span>
-        <h3>The right person, right away</h3>
-        <p>Customers reach the right representative, by message or voice call. You can also send campaigns and announcements to customer groups in one step.</p>
+  <section class="section section--alt" id="platform" style="--h: 1" aria-labelledby="platform-h">
+    <div class="wrap">
+      <p class="kicker">Integration</p>
+      <h2 id="platform-h">SDK, API and Integration</h2>
+      <p class="intro">DLG provides you with SDKs that easily integrate into your company's mobile and web applications. With these SDKs, your applications become a messaging application easily and you start to write with your customers in your own applications.</p>
+      <div class="dg-panel" data-icon-base="/assets/site/icons/">
+        <div class="dg" data-diagram='{"layout": "hub", "size": "band", "alt": "DLG SDKs and APIs for iOS, Android, Web SDK and Cordova apps, the REST API and webhooks.", "center": {"label": "Diyalog"}, "spokes": [{"label": "iOS", "icon": "apple"}, {"label": "Android", "icon": "android"}, {"label": "Web SDK", "icon": "javascript"}, {"label": "Cordova", "icon": "logos:cordova"}, {"label": "REST API", "icon": "ui:braces"}, {"label": "Webhooks", "icon": "logos:webhooks"}], "motion": {"cycle": 3.2}}'></div>
       </div>
-    </article>
-    <article class="story">
-      <div class="shot"><img src="/img/notification.png" alt="Push notification on iPhone" width="350" height="495" loading="lazy"></div>
-      <div>
-        <span class="tag">Notify</span>
-        <h3>Seen, even when they're away</h3>
-        <p>Offline customers still get the message as an iOS or Android notification, so both sides can act quickly.</p>
-      </div>
-    </article>
-    <article class="story">
-      <div class="shot"><img src="/img/message_any_type.png" alt="Rich messages on iPhone" width="350" height="494" loading="lazy"></div>
-      <div>
-        <span class="tag">Continue</span>
-        <h3>Start on the web. Finish on the phone.</h3>
-        <p>Text, media, files and location stay in one conversation across every DLG client. No file size limits.</p>
-      </div>
-    </article>
+    </div>
   </section>
 
-  <section class="close" aria-labelledby="close-h">
-    <div>
-      <h2 id="close-h">Put the dialogue in your own app</h2>
-      <p>Read the docs to integrate, or open the web app and see the product today.</p>
+  <section class="section" id="start" style="--h: 1" aria-labelledby="paths-h">
+    <div class="wrap">
+      <p class="kicker">Two ways in</p>
+      <h2 id="paths-h">Start with the SDKs or the apps</h2>
+      <p class="intro">Developers go straight to the docs. Everyone else can try the product in the browser.</p>
+      <div class="paths">
+        <div class="path dev">
+          <h3>I'm building an app</h3>
+          <p>Add Diyalog to your mobile or web app with an SDK, or connect your systems over the API.</p>
+          <ul class="linklist">
+            <li><a class="card" href="/docs/android_getting_started">Android SDK <span>Kotlin / Java</span></a></li>
+            <li><a class="card" href="/docs/iOS_getting_started">iOS SDK <span>Swift</span></a></li>
+            <li><a class="card" href="/docs/diyalogWeb_WebSdk">Web SDK <span>JavaScript, iframe</span></a></li>
+            <li><a class="card" href="/docs/diyalog-messaging-api-overview">Messaging API <span>REST, webhooks</span></a></li>
+          </ul>
+          <div class="ctas"><a class="btn btn-fill" href="/docs/overview">Read the docs</a></div>
+        </div>
+        <div class="path">
+          <h3>I want to see the product</h3>
+          <p>Open DLG Messenger on the web, or install it on your phone.</p>
+          <ul class="linklist">
+            <li><a class="card" href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Web App <span>Opens in browser ↗</span></a></li>
+            <li><a class="card" href="https://apps.apple.com/us/app/dlg-messenger/id1449572267?ls=1" target="_blank" rel="noopener noreferrer">iPhone <span>App Store ↗</span></a></li>
+            <li><a class="card" href="https://play.google.com/store/apps/details?id=im.diyalog.diyalogapp" target="_blank" rel="noopener noreferrer">Android <span>Google Play ↗</span></a></li>
+          </ul>
+          <div class="ctas"><a class="m-link text-link" href="/contactus">Talk to sales →</a></div>
+        </div>
+      </div>
     </div>
-    <div class="ctas">
-      <a class="btn btn-fill" href="/docs/overview">Get Started</a>
-      <a class="btn btn-line" href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Try Web App ↗</a>
+  </section>
+
+  <section class="section section--alt" id="in-use" style="--h: 1" aria-labelledby="stories-h">
+    <div class="wrap">
+      <p class="kicker">In use</p>
+      <h2 id="stories-h">Diyalog in your customers' hands</h2>
+      <div class="stories">
+        <article class="story">
+          <div class="shot"><img src="/img/one_to_one.png" alt="One-to-one chat on iPhone" width="350" height="493" loading="lazy"></div>
+          <span class="tag">Reach</span>
+          <h3>The right representative, right away</h3>
+          <p>Customers reach the right person by message or voice call. Campaigns and announcements go to customer groups in one step.</p>
+        </article>
+        <article class="story">
+          <div class="shot"><img src="/img/notification.png" alt="Push notification on iPhone" width="350" height="495" loading="lazy"></div>
+          <span class="tag">Notify</span>
+          <h3>Notifications while they're away</h3>
+          <p>Offline customers still get the message as an iOS or Android notification, so both sides can act quickly.</p>
+        </article>
+        <article class="story">
+          <div class="shot"><img src="/img/message_any_type.png" alt="Rich messages on iPhone" width="350" height="494" loading="lazy"></div>
+          <span class="tag">Continue</span>
+          <h3>Web and phone in one conversation</h3>
+          <p>Text, media, files and location stay in one thread across every DLG client. No file size limits.</p>
+        </article>
+      </div>
+      <div class="formats" data-moment="marquee-row" data-moment-opts='{"speed": 36}' aria-label="Message types Diyalog sends">
+        <ul class="mo-mq__track" data-edge-free><li>Text messages</li><li>Photos</li><li>Video</li><li>Voice messages</li><li>Voice calls</li><li>Video calls</li><li>Location</li><li>Documents</li><li>Quick replies</li><li>Button templates</li><li>Generic templates</li><li>One-time passwords</li><li>Push notifications</li><li>Webhooks</li></ul>
+      </div>
     </div>
   </section>
 </main>
-<footer class="foot">
+
+<footer class="foot closing has-close" aria-labelledby="close-h" style="--h: 1">
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33" loading="lazy">Diyalog</a>
-        <p>The healthy way of communication between companies and their customers.</p>
+    <div class="close">
+  <div class="close-text">
+    <h2 id="close-h">Put Diyalog messaging in your own app</h2>
+    <p>Read the docs to integrate, or open the web app and see the product today.</p>
+  </div>
+  <div class="ctas">
+    <a class="btn btn-fill" href="/docs/overview">Get Started</a>
+    <a class="btn btn-line" href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Try Web App ↗</a>
+  </div>
+</div>
+    <div class="closing__links">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33" loading="lazy">Diyalog</a>
+          <p>The healthy way of communication between companies and their customers.</p>
+        </div>
+        <div class="col"><p class="foot-title">Learn</p><a class="m-link m-link--bare" href="/docs/overview">Docs</a><a class="m-link m-link--bare" href="https://github.com/diyalog-im/diyalog-platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div class="col"><p class="foot-title">Company</p><a class="m-link m-link--bare" href="/aboutus">About Us</a><a class="m-link m-link--bare" href="/contactus">Contact Us</a><a class="m-link m-link--bare" href="/docs/privacy">Privacy and Terms</a></div>
+        <div class="col"><p class="foot-title">Downloads</p><a class="m-link m-link--bare" href="https://play.google.com/store/apps/details?id=im.diyalog.diyalogapp" target="_blank" rel="noopener noreferrer">Android</a><a class="m-link m-link--bare" href="https://apps.apple.com/us/app/dlg-messenger/id1449572267?ls=1" target="_blank" rel="noopener noreferrer">iPhone</a><a class="m-link m-link--bare" href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Web App</a></div>
       </div>
-      <div class="col"><h2>Learn</h2><a href="/docs/overview">Docs</a><a href="https://github.com/diyalog-im/diyalog-platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-      <div class="col"><h2>Company</h2><a href="/aboutus">About Us</a><a href="/contactus">Contact Us</a><a href="/docs/privacy">Privacy and Terms</a></div>
-      <div class="col"><h2>Downloads</h2><a href="https://play.google.com/store/apps/details?id=im.diyalog.diyalogapp" target="_blank" rel="noopener noreferrer">Android</a><a href="https://apps.apple.com/us/app/dlg-messenger/id1449572267?ls=1" target="_blank" rel="noopener noreferrer">iPhone</a><a href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Web App</a></div>
+      <div class="legal"><span>Copyright © 2026 Diyalog. All rights reserved.</span><span><a class="m-link m-link--bare" href="/docs/overview" hreflang="en">English</a> · <a class="m-link m-link--bare" href="/docs/tr/overview" hreflang="tr" lang="tr">Türkçe</a></span></div>
     </div>
-    <div class="legal"><span>Copyright © 2026 Diyalog. All rights reserved.</span><span><a href="/docs/overview" hreflang="en">English</a> · <a href="/docs/tr/overview" hreflang="tr" lang="tr">Türkçe</a></span></div>
   </div>
 </footer>
 </body>

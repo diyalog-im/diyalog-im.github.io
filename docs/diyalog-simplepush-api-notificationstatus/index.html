@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,8 @@
 <meta property="og:url" content="https://diyalog-im.github.io/docs/diyalog-simplepush-api-notificationstatus">
 <meta property="og:image" content="https://diyalog-im.github.io/img/icon_logo_400h.png">
 <meta name="theme-color" content="#00ADA8">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
 <link rel="canonical" href="https://diyalog-im.github.io/docs/diyalog-simplepush-api-notificationstatus">
 <link rel="alternate" href="https://diyalog-im.github.io/docs/diyalog-simplepush-api-notificationstatus" hreflang="en">
 <link rel="alternate" href="https://diyalog-im.github.io/docs/diyalog-simplepush-api-notificationstatus" hreflang="x-default">
@@ -20,14 +22,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/assets/site/site.css?v=deb01a49">
+<link rel="stylesheet" href="/assets/site/site.css?v=4c178467">
+<link rel="stylesheet" href="/assets/site/kit/motion/motion.css?v=54fb2c67">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script defer src="/assets/site/site.js?v=a93f9d18"></script>
+<script type="module" src="/assets/site/kit/motion/motion.js?v=37f5401f"></script>
 </head>
 <body class="is-docs">
-<a class="skip" href="#main">Skip to main content</a>
 <header class="nav">
   <div class="nav-in">
+    <a class="skip" href="#main">Skip to main content</a>
     <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33">Diyalog</a>
     <nav class="nav-links" aria-label="Primary">
       <a href="/docs/overview" aria-current="page">Docs</a>
@@ -122,7 +126,7 @@
 <span class="tk t-punctuation">}</span></code></pre></div><div class="table-wrap"><table><thead><tr><th align="left"><span style="color:#d60b0b;border-radius:2px;padding:0.2rem">HTTP 500 Response</span></th></tr></thead><tbody><tr><td align="left"><span style="color:#42b72a">string</span> <br> <span style="font-size:smaller">API genel bir hata aldığında HTTP 500 status kodu ile cevap dönecektir. API&#x27;nin hata mesajı metin olarak döner.</span></td></tr></tbody></table></div><h4 id="api-isteği-doğrulama-sırasında-hata-alırsa-aşağıdaki-hata-kodlarını-döner">API isteği doğrulama sırasında hata alırsa aşağıdaki hata kodlarını döner.<a class="hash" href="#api-isteği-doğrulama-sırasında-hata-alırsa-aşağıdaki-hata-kodlarını-döner" aria-label="Link to this section">#</a></h4><div class="table-wrap"><table><thead><tr><th>Http Status Code</th><th>Mesaj</th><th>Açıklama</th></tr></thead><tbody><tr><td><span style="color:#d60b0b;border-radius:2px;padding:0.2rem">400</span></td><td>Required headers not found</td><td>Date, X-Requester-UserId veya X-Authorization header alanlarından biri veya birkaçı eksik.</td></tr><tr><td><span style="color:#d60b0b;border-radius:2px;padding:0.2rem">400</span></td><td>Authorization failed due to data format not valid</td><td>X-Authorization header alanındaki bilgiler doğru formatta değil. Alanın &quot;DLGA &quot; ile başlayıp accesKeyId ve imza değerleri arasına : olduğunu kontrol edin.</td></tr><tr><td><span style="color:#d60b0b;border-radius:2px;padding:0.2rem">400</span></td><td>Authorization failed due to date not valid</td><td>X-DLG-DATE tarih formatı &quot;EEE, dd MMM yyyy HH:mm:ss Z&quot; formatında değil. Kontrol edin..</td></tr><tr><td><span style="color:#d60b0b;border-radius:2px;padding:0.2rem">401</span></td><td>Authorization failed</td><td>İstek doğrulanamadı. İmza değeri doğru değil.</td></tr><tr><td><span style="color:#d60b0b;border-radius:2px;padding:0.2rem">403</span></td><td>Request time may not be correct.</td><td>İstek header&#x27;ında gelen x-dlg-date ve sunucu zamanı arasında +/- 15 dakikadan fazla fark var.</td></tr></tbody></table></div>
       </div>
     </article>
-    <nav class="pager" aria-label="Docs"><a class="prev" href="/docs/diyalog-simplepush-api-sendpush" rel="prev"><small>Previous</small><b>← sendpush</b></a><a class="next" href="/docs/diyalog-simplepush-api-notificationstatusofuser" rel="next"><small>Next</small><b>notificationstatusofuser →</b></a></nav>
+    <nav class="pager" aria-label="Docs"><a class="card prev" href="/docs/diyalog-simplepush-api-sendpush" rel="prev"><small>Previous</small><b>← sendpush</b></a><a class="card next" href="/docs/diyalog-simplepush-api-notificationstatusofuser" rel="next"><small>Next</small><b>notificationstatusofuser →</b></a></nav>
   </main>
   <nav class="toc" aria-label="On this page"><h2>On this page</h2><a href="#post-v1simplepushnotificationstatus" class="lv3">POST v1/simplepush/notificationstatus</a><a href="#request-body" class="lv3">Request Body</a><a href="#responses" class="lv3">Responses</a></nav>
 </div>
@@ -133,18 +137,20 @@
   </div>
   <ul class="search-results" role="listbox" data-search-results></ul>
 </dialog>
-<footer class="foot">
+<footer class="foot closing">
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33" loading="lazy">Diyalog</a>
-        <p>The healthy way of communication between companies and their customers.</p>
+    <div class="closing__links">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33" loading="lazy">Diyalog</a>
+          <p>The healthy way of communication between companies and their customers.</p>
+        </div>
+        <div class="col"><p class="foot-title">Learn</p><a class="m-link m-link--bare" href="/docs/overview">Docs</a><a class="m-link m-link--bare" href="https://github.com/diyalog-im/diyalog-platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div class="col"><p class="foot-title">Company</p><a class="m-link m-link--bare" href="/aboutus">About Us</a><a class="m-link m-link--bare" href="/contactus">Contact Us</a><a class="m-link m-link--bare" href="/docs/privacy">Privacy and Terms</a></div>
+        <div class="col"><p class="foot-title">Downloads</p><a class="m-link m-link--bare" href="https://play.google.com/store/apps/details?id=im.diyalog.diyalogapp" target="_blank" rel="noopener noreferrer">Android</a><a class="m-link m-link--bare" href="https://apps.apple.com/us/app/dlg-messenger/id1449572267?ls=1" target="_blank" rel="noopener noreferrer">iPhone</a><a class="m-link m-link--bare" href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Web App</a></div>
       </div>
-      <div class="col"><h2>Learn</h2><a href="/docs/overview">Docs</a><a href="https://github.com/diyalog-im/diyalog-platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-      <div class="col"><h2>Company</h2><a href="/aboutus">About Us</a><a href="/contactus">Contact Us</a><a href="/docs/privacy">Privacy and Terms</a></div>
-      <div class="col"><h2>Downloads</h2><a href="https://play.google.com/store/apps/details?id=im.diyalog.diyalogapp" target="_blank" rel="noopener noreferrer">Android</a><a href="https://apps.apple.com/us/app/dlg-messenger/id1449572267?ls=1" target="_blank" rel="noopener noreferrer">iPhone</a><a href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Web App</a></div>
+      <div class="legal"><span>Copyright © 2026 Diyalog. All rights reserved.</span><span><a class="m-link m-link--bare" href="/docs/overview" hreflang="en">English</a> · <a class="m-link m-link--bare" href="/docs/tr/overview" hreflang="tr" lang="tr">Türkçe</a></span></div>
     </div>
-    <div class="legal"><span>Copyright © 2026 Diyalog. All rights reserved.</span><span><a href="/docs/overview" hreflang="en">English</a> · <a href="/docs/tr/overview" hreflang="tr" lang="tr">Türkçe</a></span></div>
   </div>
 </footer>
 </body>

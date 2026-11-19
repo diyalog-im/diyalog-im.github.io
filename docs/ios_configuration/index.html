@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,8 @@
 <meta property="og:url" content="https://diyalog-im.github.io/docs/ios_configuration">
 <meta property="og:image" content="https://diyalog-im.github.io/img/icon_logo_400h.png">
 <meta name="theme-color" content="#00ADA8">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
 <link rel="canonical" href="https://diyalog-im.github.io/docs/ios_configuration">
 <link rel="alternate" href="https://diyalog-im.github.io/docs/ios_configuration" hreflang="en">
 <link rel="alternate" href="https://diyalog-im.github.io/docs/ios_configuration" hreflang="x-default">
@@ -20,14 +22,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="/assets/site/site.css?v=deb01a49">
+<link rel="stylesheet" href="/assets/site/site.css?v=4c178467">
+<link rel="stylesheet" href="/assets/site/kit/motion/motion.css?v=54fb2c67">
 <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script defer src="/assets/site/site.js?v=a93f9d18"></script>
+<script type="module" src="/assets/site/kit/motion/motion.js?v=37f5401f"></script>
 </head>
 <body class="is-docs">
-<a class="skip" href="#main">Skip to main content</a>
 <header class="nav">
   <div class="nav-in">
+    <a class="skip" href="#main">Skip to main content</a>
     <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33">Diyalog</a>
     <nav class="nav-links" aria-label="Primary">
       <a href="/docs/overview" aria-current="page">Docs</a>
@@ -78,7 +82,7 @@ DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">
 <span class="tk t-punctuation">]</span></code></pre></div><h3 id="app-name"><span style="color:#d60b0b;background-color:#f9f2f4;border-radius:2px;padding:0.2rem">App Name</span><a class="hash" href="#app-name" aria-label="Link to this section">#</a></h3><p>Your application name. This will be used in some screens in Diyalog SDK. If it is not set. &quot;Diyalog&quot; name will appear some screen instead of your app name.</p><div class="codeblock"><pre class="code" data-lang="jsx" tabindex="0"><code>DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span><span class="tk t-function">setappName</span><span class="tk t-punctuation">(</span><span class="tk t-string">&quot;&lt;YOUR_APP_NAME&gt;&quot;</span><span class="tk t-punctuation">)</span></code></pre></div><h3 id="application-language"><span style="color:#d60b0b;background-color:#f9f2f4;border-radius:2px;padding:0.2rem">Application language</span><a class="hash" href="#application-language" aria-label="Link to this section">#</a></h3><p>You can change sdk language whenever by setting this.</p><div class="codeblock"><pre class="code" data-lang="jsx" tabindex="0"><code>DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span><span class="tk t-function">setLocalizationLanguage</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">.</span>turkish<span class="tk t-punctuation">)</span></code></pre></div><h3 id="push-id"><span style="color:#d60b0b;background-color:#f9f2f4;border-radius:2px;padding:0.2rem">Push Id</span><a class="hash" href="#push-id" aria-label="Link to this section">#</a></h3><p>If you enable notification. You should set your push id that is given by server administrator.</p><div class="codeblock"><pre class="code" data-lang="jsx" tabindex="0"><code>DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span>apiPushId <span class="tk t-operator">=</span> <span class="tk t-number">111111</span></code></pre></div><h3 id="call-enabled"><span style="color:#d60b0b;background-color:#f9f2f4;border-radius:2px;padding:0.2rem">Call enabled</span><a class="hash" href="#call-enabled" aria-label="Link to this section">#</a></h3><p>This flag will enabled voice and video calls. Default is false.</p><div class="codeblock"><pre class="code" data-lang="jsx" tabindex="0"><code>DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span><span class="tk t-function">setenableCalls</span><span class="tk t-punctuation">(</span><span class="tk t-boolean">true</span><span class="tk t-punctuation">)</span></code></pre></div><h3 id="back-button-enabled"><span style="color:#d60b0b;background-color:#f9f2f4;border-radius:2px;padding:0.2rem">Back button enabled</span><a class="hash" href="#back-button-enabled" aria-label="Link to this section">#</a></h3><p>This flag will enabled back button on DiyalogSDK and user can return to your app after use Diyalog. Default is false.</p><div class="codeblock"><pre class="code" data-lang="jsx" tabindex="0"><code>DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span><span class="tk t-function">setisSupportBackButton</span><span class="tk t-punctuation">(</span><span class="tk t-boolean">true</span><span class="tk t-punctuation">)</span></code></pre></div><h3 id="supported-file-type-to-share"><span style="color:#d60b0b;background-color:#f9f2f4;border-radius:2px;padding:0.2rem">Supported file type to share</span><a class="hash" href="#supported-file-type-to-share" aria-label="Link to this section">#</a></h3><p>You can set file types that user can share.  </p><div class="codeblock"><pre class="code" data-lang="jsx" tabindex="0"><code>DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">diyalogInstance</span><span class="tk t-punctuation">(</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">.</span>fileSupport <span class="tk t-operator">=</span> <span class="tk t-punctuation">[</span><span class="tk t-punctuation">.</span>music<span class="tk t-punctuation">,</span> <span class="tk t-punctuation">.</span>picture<span class="tk t-punctuation">,</span> <span class="tk t-punctuation">.</span>doc<span class="tk t-punctuation">,</span> <span class="tk t-punctuation">.</span>spreadsheet<span class="tk t-punctuation">,</span> <span class="tk t-punctuation">.</span>video<span class="tk t-punctuation">,</span> <span class="tk t-punctuation">.</span>presentation<span class="tk t-punctuation">,</span> <span class="tk t-punctuation">.</span>pdf<span class="tk t-punctuation">,</span> <span class="tk t-punctuation">.</span>csv<span class="tk t-punctuation">]</span></code></pre></div>
       </div>
     </article>
-    <nav class="pager" aria-label="Docs"><a class="prev" href="/docs/iOS_getting_started" rel="prev"><small>Previous</small><b>← How to use Diyalog IOS SDK</b></a><a class="next" href="/docs/iOS_style" rel="next"><small>Next</small><b>Style your SDK →</b></a></nav>
+    <nav class="pager" aria-label="Docs"><a class="card prev" href="/docs/iOS_getting_started" rel="prev"><small>Previous</small><b>← How to use Diyalog IOS SDK</b></a><a class="card next" href="/docs/iOS_style" rel="next"><small>Next</small><b>Style your SDK →</b></a></nav>
   </main>
   <nav class="toc" aria-label="On this page"><h2>On this page</h2><a href="#-server-endpoint" class="lv3">* Server EndPoint</a><a href="#-api-app-id-and-api-app-key" class="lv3">* API App Id and API App Key</a><a href="#trusted-keys" class="lv3">Trusted Keys</a><a href="#app-name" class="lv3">App Name</a><a href="#application-language" class="lv3">Application language</a><a href="#push-id" class="lv3">Push Id</a><a href="#call-enabled" class="lv3">Call enabled</a><a href="#back-button-enabled" class="lv3">Back button enabled</a><a href="#supported-file-type-to-share" class="lv3">Supported file type to share</a></nav>
 </div>
@@ -89,18 +93,20 @@ DiyalogEngine<span class="tk t-punctuation">.</span><span class="tk t-function">
   </div>
   <ul class="search-results" role="listbox" data-search-results></ul>
 </dialog>
-<footer class="foot">
+<footer class="foot closing">
   <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33" loading="lazy">Diyalog</a>
-        <p>The healthy way of communication between companies and their customers.</p>
+    <div class="closing__links">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <a class="brand" href="/"><img src="/img/icon_logo_400h.png" alt="" width="30" height="33" loading="lazy">Diyalog</a>
+          <p>The healthy way of communication between companies and their customers.</p>
+        </div>
+        <div class="col"><p class="foot-title">Learn</p><a class="m-link m-link--bare" href="/docs/overview">Docs</a><a class="m-link m-link--bare" href="https://github.com/diyalog-im/diyalog-platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+        <div class="col"><p class="foot-title">Company</p><a class="m-link m-link--bare" href="/aboutus">About Us</a><a class="m-link m-link--bare" href="/contactus">Contact Us</a><a class="m-link m-link--bare" href="/docs/privacy">Privacy and Terms</a></div>
+        <div class="col"><p class="foot-title">Downloads</p><a class="m-link m-link--bare" href="https://play.google.com/store/apps/details?id=im.diyalog.diyalogapp" target="_blank" rel="noopener noreferrer">Android</a><a class="m-link m-link--bare" href="https://apps.apple.com/us/app/dlg-messenger/id1449572267?ls=1" target="_blank" rel="noopener noreferrer">iPhone</a><a class="m-link m-link--bare" href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Web App</a></div>
       </div>
-      <div class="col"><h2>Learn</h2><a href="/docs/overview">Docs</a><a href="https://github.com/diyalog-im/diyalog-platform" target="_blank" rel="noopener noreferrer">GitHub</a></div>
-      <div class="col"><h2>Company</h2><a href="/aboutus">About Us</a><a href="/contactus">Contact Us</a><a href="/docs/privacy">Privacy and Terms</a></div>
-      <div class="col"><h2>Downloads</h2><a href="https://play.google.com/store/apps/details?id=im.diyalog.diyalogapp" target="_blank" rel="noopener noreferrer">Android</a><a href="https://apps.apple.com/us/app/dlg-messenger/id1449572267?ls=1" target="_blank" rel="noopener noreferrer">iPhone</a><a href="https://web.dlgmessenger.com" target="_blank" rel="noopener noreferrer">Web App</a></div>
+      <div class="legal"><span>Copyright © 2026 Diyalog. All rights reserved.</span><span><a class="m-link m-link--bare" href="/docs/overview" hreflang="en">English</a> · <a class="m-link m-link--bare" href="/docs/tr/overview" hreflang="tr" lang="tr">Türkçe</a></span></div>
     </div>
-    <div class="legal"><span>Copyright © 2026 Diyalog. All rights reserved.</span><span><a href="/docs/overview" hreflang="en">English</a> · <a href="/docs/tr/overview" hreflang="tr" lang="tr">Türkçe</a></span></div>
   </div>
 </footer>
 </body>
