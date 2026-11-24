@@ -456,6 +456,10 @@ footer.foot :focus-visible { outline-color: #7fe3df; }
 .prose ul, .prose ol { margin: 0 0 16px; padding-left: 1.4em; }
 .prose li { margin: 4px 0; }
 .prose li > p { margin: 0 0 6px; }
+/* a checklist (- [ ] items in a guide): an empty box before each item */
+.prose ul.checklist { list-style: none; padding-left: 0; }
+.prose ul.checklist li { position: relative; padding-left: 30px; }
+.prose ul.checklist li::before { content: ""; position: absolute; left: 2px; top: .3em; width: 16px; height: 16px; border: 1.5px solid var(--line-strong); border-radius: 4px; background: var(--surface); }
 .prose strong { color: var(--ink); font-weight: 600; }
 .prose img { border-radius: 12px; border: 1px solid var(--line); background: #fff; margin: 8px 0; display: inline-block; }
 .prose blockquote, .prose .callout {

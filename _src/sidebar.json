@@ -31,8 +31,16 @@
             "href": "/docs/android_style"
           },
           {
+            "label": "Custom Layout Integration",
+            "href": "/docs/android_custom_layout_integration"
+          },
+          {
             "label": "Notifications",
             "href": "/docs/android_notification_configuration"
+          },
+          {
+            "label": "Custom Notification Sound",
+            "href": "/docs/android_custom_notification_sound"
           },
           {
             "label": "Use Cases",
@@ -67,6 +75,14 @@
           {
             "label": "Styling",
             "href": "/docs/iOS_style"
+          },
+          {
+            "label": "Style Configuration Guide",
+            "href": "/docs/iOS_style_configuration_guide"
+          },
+          {
+            "label": "Custom Layout Integration",
+            "href": "/docs/iOS_custom_layout_integration"
           },
           {
             "label": "Notifications",

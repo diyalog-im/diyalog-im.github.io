@@ -1,0 +1,60 @@
+<!--meta
+{
+  "title": "Custom Notification Sound",
+  "description": "Set your own notification sound for Diyalog Android SDK message and in-app notifications with setNotificationSound or setNotificationSoundUri.",
+  "prev": {
+    "href": "/docs/android_notification_configuration",
+    "label": "Notifications"
+  },
+  "next": {
+    "href": "/docs/android_video_help",
+    "label": "Starting Video Help"
+  }
+}
+-->
+<p class="doc-lead">Host Application Integration Guide: Diyalog Android SDK - Message &amp; In-App Notification Sound Configuration.</p>
+<div class="table-wrap"><table><thead><tr><th>Document version</th><th>Audience</th></tr></thead><tbody><tr><td>1.0</td><td>Host app Android developers</td></tr></tbody></table></div>
+<h2 id="1-overview">1. Overview<a class="hash" href="#1-overview" aria-label="Link to this section">#</a></h2>
+<p>The Diyalog Android SDK allows the host application to provide its own notification sound for SDK message notifications. When configured, this sound is used for:</p>
+<ul><li>System message notifications (background / killed app)</li><li>In-app message sounds (app in foreground)</li><li>Inactive-user notifications</li></ul>
+<p>If the host does not configure a sound, behavior is unchanged: the SDK continues to use the existing notification channel and the system default sound. <strong>Call ringtone / ringing sound is not affected.</strong></p>
+<h2 id="2-prerequisites">2. Prerequisites<a class="hash" href="#2-prerequisites" aria-label="Link to this section">#</a></h2>
+<ul><li>Diyalog Android SDK with host notification-sound support</li><li>A short audio file suitable for notifications (recommended: <code>.ogg</code>, <code>.wav</code>, or <code>.mp3</code>)</li><li>Place the file under your host app module: <code>res/raw/</code> (example: <code>res/raw/my_notification_sound.ogg</code>)</li></ul>
+<h2 id="3-api-reference">3. API Reference<a class="hash" href="#3-api-reference" aria-label="Link to this section">#</a></h2>
+<h3 id="3-1-recommended-raw-resource">3.1 Recommended - raw resource<a class="hash" href="#3-1-recommended-raw-resource" aria-label="Link to this section">#</a></h3>
+<p>Use this when the sound ships inside the host APK/AAB.</p>
+<div class="codeblock"><pre class="code" data-lang="java" tabindex="0"><code>DiyalogEngine.diyalogInstance()
+    .setNotificationSound(R.raw.my_notification_sound);</code></pre></div>
+<p><strong>Restore default:</strong> pass <code>0</code> - <code>setNotificationSound(0)</code></p>
+<h3 id="3-2-alternative-uri">3.2 Alternative - Uri<a class="hash" href="#3-2-alternative-uri" aria-label="Link to this section">#</a></h3>
+<p>Use a <code>content://</code> or <code>android.resource://</code> Uri when the sound is provided dynamically.</p>
+<div class="codeblock"><pre class="code" data-lang="java" tabindex="0"><code>Uri soundUri = Uri.parse(
+    "android.resource://" + getPackageName() + "/" + R.raw.my_notification_sound);
+DiyalogEngine.diyalogInstance().setNotificationSoundUri(soundUri);</code></pre></div>
+<p><strong>Restore default:</strong> pass <code>null</code> - <code>setNotificationSoundUri(null)</code></p>
+<div class="table-wrap"><table><thead><tr><th>Constraint</th><th>Detail</th></tr></thead><tbody><tr><td><code>file://</code> URIs</td><td>Not supported (Android 7+). Ignored; SDK falls back to default sound.</td></tr><tr><td><code>content://</code> URIs</td><td>Must be readable by the system UI. If using FileProvider, grant read access to "com.android.systemui".</td></tr><tr><td>Timing</td><td>Must be called BEFORE <code>Initialize()</code> / <code>createDiyalog()</code>.</td></tr></tbody></table></div>
+<h2 id="4-integration-steps">4. Integration Steps<a class="hash" href="#4-integration-steps" aria-label="Link to this section">#</a></h2>
+<ol><li>Add your sound file to the host app: <code>app/src/main/res/raw/my_notification_sound.ogg</code> (or <code>.wav</code> / <code>.mp3</code>).</li><li>In <code>Application.onCreate()</code> (or your existing Diyalog setup), configure the engine before initialization.</li><li>Call <code>setNotificationSound(...)</code> or <code>setNotificationSoundUri(...)</code>.</li><li>Then call <code>Initialize()</code> / <code>createDiyalog()</code> as you already do today.</li><li>Build, install, and verify with a real incoming message while the app is in the background.</li></ol>
+<h3 id="4-1-sample-code-application">4.1 Sample code (Application)<a class="hash" href="#4-1-sample-code-application" aria-label="Link to this section">#</a></h3>
+<div class="codeblock"><pre class="code" data-lang="java" tabindex="0"><code>@Override
+public void onCreate() {
+    super.onCreate();
+
+    DiyalogEngine engine = DiyalogEngine.diyalogInstance();
+
+    // ... your existing host configuration ...
+
+    // MUST be before Initialize() / createDiyalog()
+    engine.setNotificationSound(R.raw.my_notification_sound);
+
+    // Existing initialization
+    engine.createDiyalog(this);
+}</code></pre></div>
+<h2 id="5-android-8-oreo-channel-behavior">5. Android 8+ (Oreo) Channel Behavior<a class="hash" href="#5-android-8-oreo-channel-behavior" aria-label="Link to this section">#</a></h2>
+<p>Android does not allow changing a notification channel's sound after the channel is created. Therefore:</p>
+<ul><li>When a host sound is set, the SDK uses a dedicated channel: <code>im.diyalog.diyalogapp.sound.&lt;hash&gt;</code></li><li>The previous SDK message channel is removed so the new sound can take effect</li><li>Any user-customized settings on the old channel are reset</li><li>If nothing is configured by the host, the existing <code>im.diyalog.diyalogapp</code> channel and default sound remain unchanged</li></ul>
+<h2 id="6-verification-checklist">6. Verification Checklist<a class="hash" href="#6-verification-checklist" aria-label="Link to this section">#</a></h2>
+<ul class="checklist"><li>Sound resource exists under <code>res/raw</code> and compiles as <code>R.raw.*</code></li><li><code>setNotificationSound</code> / <code>setNotificationSoundUri</code> is called before <code>Initialize()</code></li><li>App notification permission is granted (Android 13+)</li><li>Device volume / Do Not Disturb allows notification sounds</li><li>Receive a message with the app in background and confirm the custom sound plays</li><li>Optional: receive a message in foreground and confirm in-app sound uses the same host sound</li><li>Confirm call ringtone is unchanged</li></ul>
+<h2 id="7-troubleshooting">7. Troubleshooting<a class="hash" href="#7-troubleshooting" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Likely cause / action</th></tr></thead><tbody><tr><td>Still hearing default sound</td><td>Call was made after <code>Initialize()</code>, or <code>setNotificationSound(0)</code>/<code>null</code> was used. Move the call before init and reinstall / reopen the app.</td></tr><tr><td>No sound at all</td><td>Check notification permission, channel importance, and that messenger notification sound is enabled in SDK settings.</td></tr><tr><td>Uri sound ignored</td><td><code>file://</code> is rejected. Use <code>android.resource://</code> or a readable <code>content://</code> Uri.</td></tr><tr><td>Sound change not applied on Android 8+</td><td>Expected: channel sound is immutable. SDK creates a new channel for the new sound. Trigger a fresh notification after the change.</td></tr></tbody></table></div>
+<p>For support, contact your Diyalog integration representative and include SDK version, device OS version, and whether the call was made before <code>Initialize()</code>.</p>
