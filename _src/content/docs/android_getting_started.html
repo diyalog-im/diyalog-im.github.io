@@ -7,8 +7,8 @@
     "label": "Getting Started"
   },
   "next": {
-    "href": "/docs/android_configuration",
-    "label": "Configure your SDK"
+    "href": "/docs/android_init_callback",
+    "label": "Initialization Callback"
   }
 }
 -->
@@ -112,4 +112,4 @@ Inside that method set below configure. There is no need calling any createDiyal
             style<span class="tk t-punctuation">.</span><span class="tk t-function">setMainColor</span><span class="tk t-punctuation">(</span>Color<span class="tk t-punctuation">.</span><span class="tk t-function">parseColor</span><span class="tk t-punctuation">(</span><span class="tk t-string">&quot;#FFFF4081&quot;</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">)</span><span class="tk t-punctuation">;</span>
         <span class="tk t-punctuation">}</span>
     <span class="tk t-punctuation">}</span></code></pre></div><p>Now you are ready to use Diyalog SDK in your application.  You should read the next section about configuration parameters.
-Diyalog SDK gives you many customization in the chat views. You can learn details about styling Diyalog in <strong><a href="/docs/android_style">styling document.</a></strong></p>
+Diyalog SDK gives you many customization in the chat views. You can learn details about styling Diyalog in <strong><a href="/docs/android_style">styling document.</a></strong></p><blockquote><p><strong>Tip:</strong> To know when the SDK is ready, or why initialization failed, pass a <code>DiyalogInitCallback</code> to <code>createDiyalog(...)</code> or <code>Initialize(...)</code>. See <a href="/docs/android_init_callback">Initialization Callback</a>.</p></blockquote>

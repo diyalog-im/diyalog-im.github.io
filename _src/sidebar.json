@@ -23,6 +23,10 @@
             "href": "/docs/android_getting_started"
           },
           {
+            "label": "Initialization Callback",
+            "href": "/docs/android_init_callback"
+          },
+          {
             "label": "Configuration",
             "href": "/docs/android_configuration"
           },
@@ -31,16 +35,12 @@
             "href": "/docs/android_style"
           },
           {
-            "label": "Custom Layout Integration",
-            "href": "/docs/android_custom_layout_integration"
+            "label": "Custom Layouts",
+            "href": "/docs/android_custom_layouts"
           },
           {
             "label": "Notifications",
             "href": "/docs/android_notification_configuration"
-          },
-          {
-            "label": "Custom Notification Sound",
-            "href": "/docs/android_custom_notification_sound"
           },
           {
             "label": "Use Cases",
@@ -77,12 +77,8 @@
             "href": "/docs/iOS_style"
           },
           {
-            "label": "Style Configuration Guide",
-            "href": "/docs/iOS_style_configuration_guide"
-          },
-          {
-            "label": "Custom Layout Integration",
-            "href": "/docs/iOS_custom_layout_integration"
+            "label": "Custom Layouts",
+            "href": "/docs/ios_custom_layouts"
           },
           {
             "label": "Notifications",
