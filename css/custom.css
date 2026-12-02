@@ -1,64 +1,333 @@
-/* your custom css */
+/*
+ * Diyalog "Signal Clear" theme for Docusaurus.
+ * Design tokens and docs styling ported from diyalog-im.github.io (assets/site/site.css).
+ * The page layouts for Home / About / Contact / 404 / footer are in src/css/site.css (scoped to .dlg).
+ */
 
-html {
-    box-sizing: border-box;
-}
-
-body {
-    /*font-family: system-ui;*/
-    /* color: #a6a6a6; */
-}
-@font-face {
-  font-family: bariolFont;
-  src: ('../fonts/Bariol_Regular.otf');
-}
-
-@media only screen and (min-device-width: 360px) and (max-device-width: 736px) {
-
-}
-
-@media only screen and (min-width: 1024px) {
-}
-
-@media only screen and (max-width: 1023px) {
-}
-
-@media only screen and (min-width: 1400px) {
-}
-
-@media only screen and (min-width: 1500px) {
-}
-
-.top {
-  background: -webkit-linear-gradient(#40b7ed, #3ebfed); /* For Safari 5.1 to 6.0 */
-  background: -o-linear-gradient(#40b7ed, #3ebfed); /* For Opera 11.1 to 12.0 */
-  background: -moz-linear-gradient(#40b7ed, #3ebfed); /* For Firefox 3.6 to 15 */
-  background: linear-gradient( #40b7ed, #3ebfed); /* Standard syntax */
-}
-
+/* ---------- Tokens ---------- */
 :root {
-  --ifm-color-primary: #00ADA8;
-  --ifm-color-primary-dark: #1cacee;
-  --ifm-color-primary-darker: #12a6ea;
-  --ifm-color-primary-darkest: #0f89c1;
-  --ifm-color-primary-light: #54c0f2;
-  --ifm-color-primary-lighter: #61c5f3;
-  --ifm-color-primary-lightest: #8bd4f6;
-  
-  --ifm-navbar-link-color : white;
-  --ifm-navbar-background-color: #00ADA8;
-  --ifm-navbar-shadow : None;
-  
+  --teal: #00ADA8;
+  --teal-hi: #12c4be;
+  --teal-ink: #046e6a;
+  --teal-wash: #e7f7f6;
+  --on-teal: #042826;
+  --deep: #073c3a;
+  --deep-ink: #c9e4e2;
+  --ink: #12211f;
+  --ink-2: #2a3d3a;
+  --prose: #3c504c;
+  --muted: #5c6f6c;
+  --bg: #f6f8f8;
+  --surface: #ffffff;
+  --surface-2: #fbfdfd;
+  --line: #e3eaea;
+  --line-strong: #c5d5d3;
+  --accent-line: #b7e4e2;
+  --nav-bg: rgba(246, 248, 248, 0.92);
+  --code-bg: #0f1f1d;
+  --code-ink: #d5ebe9;
+  --shadow: 0 18px 50px rgba(7, 60, 58, 0.12);
+  --hero-glow: radial-gradient(120% 90% at 70% 10%, #d5f3f1 0%, #eef9f8 45%, #ffffff 80%);
+  --nav-h: 64px;
+  --gutter: 28px;
+  /* tasteskill kit aliases: motion, moments and diagrams read these, so they wear the theme */
+  --accent: var(--teal);
+  --accent-ink: var(--on-teal);
+  --action: var(--teal);
+  --action-ink: var(--on-teal);
+  --card: var(--surface);
+  --font-display: Outfit, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-text: Outfit, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+  --t-lead: 1.25rem;
+  --s-2: 8px; --s-3: 12px; --s-4: 16px;
+  --r-sm: 10px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+
+  /* Infima (Docusaurus) mapped onto the tokens */
+  --ifm-color-primary: #046e6a;
+  --ifm-color-primary-dark: #03635f;
+  --ifm-color-primary-darker: #035e5a;
+  --ifm-color-primary-darkest: #024d4a;
+  --ifm-color-primary-light: #057975;
+  --ifm-color-primary-lighter: #057e7a;
+  --ifm-color-primary-lightest: #068f8a;
+  --ifm-background-color: var(--bg);
+  --ifm-background-surface-color: var(--surface);
+  --ifm-font-family-base: var(--font-text);
+  --ifm-heading-font-family: var(--font-display);
+  --ifm-font-family-monospace: var(--font-mono);
+  --ifm-font-color-base: var(--ink);
+  --ifm-heading-color: var(--ink);
+  --ifm-link-color: var(--teal-ink);
+  --ifm-link-hover-color: var(--teal-ink);
+  --ifm-global-radius: 10px;
+  --ifm-global-shadow-lw: none;
+  --ifm-toc-border-color: var(--line);
+  --ifm-hr-border-color: var(--line);
+  --ifm-code-background: var(--teal-wash);
+  --ifm-code-font-size: 88%;
+  --ifm-code-border-radius: 6px;
+  --ifm-pre-background: var(--code-bg);
+  --ifm-pre-color: var(--code-ink);
+  --ifm-pre-border-radius: 14px;
+  --ifm-navbar-height: var(--nav-h);
+  --ifm-navbar-background-color: var(--nav-bg);
+  --ifm-navbar-shadow: none;
+  --ifm-navbar-link-color: var(--ink-2);
+  --ifm-navbar-link-hover-color: var(--ink);
+  --ifm-navbar-link-active-color: var(--teal-ink);
+  --ifm-navbar-padding-horizontal: 28px;
+  --ifm-menu-color: var(--ink-2);
+  --ifm-menu-color-active: var(--teal-ink);
+  --ifm-menu-color-background-active: var(--teal-wash);
+  --ifm-menu-color-background-hover: var(--bg);
+  --ifm-table-border-color: var(--line);
+  --ifm-table-head-background: var(--bg);
+  --ifm-table-stripe-background: var(--surface-2);
+  --ifm-table-head-color: var(--ink);
+  --ifm-pagination-nav-border-radius: 14px;
+  --ifm-pagination-nav-color-hover: var(--teal);
+  --ifm-color-content-secondary: var(--muted);
+  --ifm-hover-overlay: var(--bg);
+  --ifm-blockquote-border-color: var(--teal);
 }
 
+html[data-theme="dark"] {
+  --teal-ink: #5fd6d1;
+  --teal-wash: #123634;
+  --deep: #0e3532;
+  --deep-ink: #b4d8d5;
+  --ink: #e4f0ee;
+  --ink-2: #cfe1de;
+  --prose: #c3d6d3;
+  --muted: #9ab3af;
+  --bg: #0b1615;
+  --surface: #111f1e;
+  --surface-2: #0f1c1b;
+  --line: #1f3533;
+  --line-strong: #2f4c49;
+  --accent-line: #2c6461;
+  --nav-bg: rgba(11, 22, 21, 0.9);
+  --code-bg: #071110;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  --hero-glow: radial-gradient(120% 90% at 70% 10%, #10403d 0%, #0f2826 45%, #111f1e 80%);
+
+  /* Infima's own dark block sets these too: restate them so the dark theme keeps the Diyalog grounds */
+  --ifm-background-color: var(--bg);
+  --ifm-background-surface-color: var(--surface);
+  --ifm-navbar-background-color: var(--nav-bg);
+  --ifm-font-color-base: var(--ink);
+  --ifm-heading-color: var(--ink);
+  --ifm-link-color: var(--teal-ink);
+  --ifm-link-hover-color: var(--teal-ink);
+  --ifm-code-background: var(--teal-wash);
+  --ifm-pre-background: var(--code-bg);
+  --ifm-menu-color: var(--ink-2);
+  --ifm-menu-color-active: var(--teal-ink);
+  --ifm-menu-color-background-active: var(--teal-wash);
+  --ifm-menu-color-background-hover: var(--bg);
+  --ifm-table-border-color: var(--line);
+  --ifm-table-head-background: var(--bg);
+  --ifm-table-stripe-background: var(--surface-2);
+  --ifm-toc-border-color: var(--line);
+  --ifm-hover-overlay: var(--bg);
+  --ifm-color-primary: #5fd6d1;
+  --ifm-color-primary-dark: #45cfc9;
+  --ifm-color-primary-darker: #38cbc5;
+  --ifm-color-primary-darkest: #2bb0aa;
+  --ifm-color-primary-light: #79ddd9;
+  --ifm-color-primary-lighter: #86e1dd;
+  --ifm-color-primary-lightest: #adebe8;
+}
+
+@media (max-width: 860px) {
+  :root { --nav-h: 60px; --gutter: 16px; --ifm-navbar-padding-horizontal: 16px; }
+}
+/* tablets: wider page margins, so text never runs edge to edge on an 768-860px screen */
+@media (min-width: 640px) and (max-width: 860px) {
+  :root { --gutter: 64px; }
+}
+
+/* ---------- Base ---------- */
+html { scroll-padding-top: calc(var(--nav-h) + 16px); }
+body { background: var(--bg); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--teal-ink); outline-offset: 3px; border-radius: 4px; }
+
+/* keyboard focus: Infima hides the outline unless it saw a Tab key; :focus-visible is keyboard-only in browsers,
+   so the ring always shows for the keyboard and never on a mouse click */
+body:not(.navigation-with-keyboard) :not(input):focus-visible { outline: 2px solid var(--teal-ink); outline-offset: 3px; }
+
+/* the skip link: above the page until a keyboard reaches it, then a teal pill (never past the screen's edge) */
+a[class^="skipToContent"] {
+  position: fixed; left: 12px; top: -64px; z-index: 1000; clip: auto; width: auto; height: auto;
+  background: var(--teal); color: var(--on-teal); font-weight: 600; padding: 10px 16px; border-radius: 999px;
+  text-decoration: none; transition: top 150ms var(--ease);
+}
+a[class^="skipToContent"]:focus { top: 12px; color: var(--on-teal); }
+
+/* ---------- Navbar ---------- */
+.navbar {
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.navbar__inner { max-width: 1440px; margin: 0 auto; }
+.navbar__brand { color: var(--ink); }
+.navbar__brand:hover { color: var(--ink); }
+.navbar__logo { height: 33px; margin-right: 10px; }
+.navbar__title { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.03em; }
+.navbar__items--right { gap: 8px; }
+.navbar__items--right > .navbar__link:not(.navbar-cta) {
+  font-weight: 500; font-size: 0.95rem; padding: 6px 0; margin: 0 12px;
+  background: linear-gradient(currentColor, currentColor) no-repeat right 0 bottom 2px / 0% 1px;
+  transition: background-size 120ms var(--ease), color 120ms var(--ease);
+}
+.navbar__items--right > .navbar__link:not(.navbar-cta):hover {
+  background-size: 100% 1px; background-position: left 0 bottom 2px; text-decoration: none;
+}
+.navbar__items--right > .navbar__link--active:not(.navbar-cta) {
+  font-weight: 600; box-shadow: inset 0 -2px 0 var(--teal); background-size: 0 0;
+}
+/* the Get Started pill (navbar item with className "navbar-cta") */
+.navbar__items .navbar-cta {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; margin-left: 8px;
+  border-radius: 999px; background: var(--teal); color: var(--on-teal); font-weight: 600;
+  transition: background-color 150ms var(--ease), transform 90ms var(--ease);
+}
+.navbar__items .navbar-cta:hover { background: var(--teal-hi); color: var(--on-teal); text-decoration: none; }
+.navbar__items .navbar-cta:active { transform: translateY(1px) scale(.985); }
+.navbar__items .navbar-cta.navbar__link--active { color: var(--on-teal); }
+/* on the themed pages (Home, About, Contact, 404) the navbar sits on the content's own edges, like every section */
+body:has(.dlg > main) .navbar { padding-left: var(--gutter); padding-right: var(--gutter); }
+body:has(.dlg > main) .navbar__inner { max-width: 1200px; }
+/* Home and About: the navbar floats over the hero (the hero is the whole first screen) */
+body:has(.dlg.is-screens > main) .navbar { position: fixed; top: 0; left: 0; right: 0; }
+/* the closed phone menu must not take keyboard focus while it is off screen */
+.navbar:not(.navbar-sidebar--show) .navbar-sidebar { visibility: hidden; }
+
+/* as on the new site: links, then the theme toggle, then the Get Started pill */
+.navbar__items--right > .theme-btn { order: 1; margin-left: 8px; }
+.navbar__items--right > .navbar-cta { order: 2; }
+/* external-link icon on GitHub: keep it quiet */
+.navbar__link svg { opacity: .6; }
+.navbar-sidebar { background: var(--surface); }
+.navbar-sidebar .menu__link.navbar-cta {
+  justify-content: center; margin-top: 12px; border-radius: 999px; background: var(--teal); color: var(--on-teal); font-weight: 600;
+}
+
+/* theme toggle (src/theme/Toggle) */
+.theme-btn {
+  width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); display: inline-grid; place-items: center; cursor: pointer; padding: 0;
+  transition: border-color 150ms var(--ease);
+}
+.theme-btn:hover { border-color: var(--teal); }
+.theme-btn:disabled { cursor: default; }
+.theme-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.theme-btn .i-moon { fill: currentColor; stroke: none; }
+.theme-btn .i-sun { display: none; }
+html[data-theme="dark"] .theme-btn .i-sun { display: block; }
+html[data-theme="dark"] .theme-btn .i-moon { display: none; }
+
+/* ---------- Docs: sidebar ---------- */
+.main-wrapper .menu { padding: 24px 16px 40px; }
+.menu__link { border-radius: 8px; font-size: 0.93rem; line-height: 1.35; padding: 7px 10px; }
+.menu__link--active:not(.menu__link--sublist) { font-weight: 600; }
+.menu__list .menu__list { margin-left: 12px; padding-left: 6px; border-left: 1px solid var(--line); }
+.menu > .menu__list > .menu__list-item > .menu__link--sublist {
+  /* top-level groups read as section headings */
+  font-size: 0.72rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--muted);
+}
+.menu > .menu__list > .menu__list-item { margin-top: 6px; }
+
+/* the docs sidebar column takes the surface colour, as the new site does */
+.main-wrapper aside.thin-scrollbar,
+.main-wrapper div[class^="docSidebarContainer"] { background: var(--surface); border-right-color: var(--line); }
+
+/* ---------- Docs: article ---------- */
+.markdown { color: var(--prose); font-size: 1.02rem; line-height: 1.7; }
+.markdown h1, .markdown h2, .markdown h3, .markdown h4, .markdown h5, .markdown h6 { color: var(--ink); letter-spacing: -0.02em; line-height: 1.25; }
+.markdown > header > h1, .markdown h1:first-child { font-size: clamp(2rem, 3.4vw, 2.6rem); letter-spacing: -0.04em; line-height: 1.08; }
+.markdown h2 { font-size: 1.45rem; margin-top: 40px; }
+.markdown h3 { font-size: 1.18rem; margin-top: 30px; }
+.markdown strong { color: var(--ink); font-weight: 600; }
+.markdown a { text-underline-offset: 3px; text-decoration: underline; text-decoration-thickness: 1px; }
+.markdown a:hover { text-decoration-thickness: 2px; }
+.markdown .hash-link { color: var(--teal-ink); text-decoration: none; }
+.markdown img { border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.markdown blockquote {
+  border-left: 3px solid var(--teal); background: var(--teal-wash); border-radius: 0 12px 12px 0;
+  padding: 12px 16px; color: var(--ink-2); font-size: 0.97rem;
+}
+.markdown blockquote > :last-child { margin-bottom: 0; }
+.markdown code { border: 0; color: var(--ink); padding: 0.1em 0.35em; vertical-align: baseline; }
+.markdown table { border: 1px solid var(--line); border-radius: 14px; border-collapse: separate; border-spacing: 0; overflow: hidden; font-size: 0.92rem; }
+.markdown table th, .markdown table td { border: 0; border-bottom: 1px solid var(--line); padding: 10px 14px; text-align: left; vertical-align: top; }
+.markdown table tr:last-child td { border-bottom: 0; }
+.markdown table thead tr { border: 0; }
+.markdown table tr { border-top: 0; background: transparent; }
+.markdown table tbody tr:nth-child(2n) { background: var(--surface-2); }
+.markdown table th { background: var(--bg); font-weight: 600; white-space: nowrap; }
+.markdown hr { border: 0; border-top: 1px solid var(--line); }
+
+/* code blocks: dark in both themes, like the new site */
+.markdown pre, .prism-code { border-radius: 14px; font-size: 0.86rem; line-height: 1.6; }
+.markdown div[class*="codeBlockContainer"], .markdown div[class*="codeBlockContent"] { border-radius: 14px; }
+.markdown div[class*="codeBlockTitle"] { background: #162a28; color: #cfe7e4; border-bottom-color: #2a4542; }
+.markdown button[class*="copyButton"] { border: 1px solid #2a4542; background: #162a28; color: #cfe7e4; border-radius: 8px; font-weight: 600; }
 .docusaurus-highlight-code-line {
-  background-color: rgb(72, 77, 91);
+  background-color: rgba(127, 227, 223, .1);
+  box-shadow: inset 3px 0 0 var(--teal);
   display: block;
   margin: 0 calc(-1 * var(--ifm-pre-padding));
   padding: 0 var(--ifm-pre-padding);
 }
 
-/* If you have a different syntax highlighting theme for dark mode. */
-html[data-theme='dark'] .docusaurus-highlight-code-line {
-  background-color: /* Color which works with dark mode syntax highlighting theme */
+/* "On this page" */
+.table-of-contents { font-size: 0.88rem; }
+.table-of-contents.table-of-contents__left-border { border-left: 0; }
+.table-of-contents.table-of-contents__left-border::before {
+  content: "On this page"; display: block; margin: 0 0 10px; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+html[lang="tr"] .table-of-contents.table-of-contents__left-border::before { content: "Bu sayfada"; }
+.table-of-contents li { margin: 0; }
+.table-of-contents__link { display: block; color: var(--muted); padding: 5px 0 5px 12px; border-left: 2px solid var(--line); line-height: 1.35; }
+.table-of-contents ul .table-of-contents__link { padding-left: 24px; font-size: 0.84rem; }
+.table-of-contents ul { padding-left: 0; }
+.table-of-contents__link:hover { color: var(--ink); text-decoration: none; }
+.table-of-contents__link--active { color: var(--teal-ink); border-left-color: var(--teal); font-weight: 600; }
+
+/* previous / next */
+.pagination-nav { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+.pagination-nav__link { border: 1px solid var(--line); background: var(--surface); padding: 14px 18px; transition: border-color 150ms var(--ease); }
+.pagination-nav__link:hover { border-color: var(--teal); }
+.pagination-nav__sublabel { color: var(--muted); font-size: 0.8rem; font-weight: 400; }
+.pagination-nav__label { color: var(--teal-ink); font-weight: 600; }
+
+/* checklists (- [ ] items): the checkbox is the marker, so no bullet beside it */
+.markdown li:has(> input[type="checkbox"]) { list-style: none; margin-left: -1.2em; }
+.markdown li > input[type="checkbox"] { margin: 0 8px 0 0; accent-color: var(--teal); vertical-align: -1px; }
+
+/* the overview's "Choose your starting point" cards (docs/overview.md) */
+.choose { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.markdown .choose a {
+  display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+  font-weight: 600; color: var(--ink); line-height: 1.4; transition: border-color 150ms var(--ease), transform 150ms var(--ease);
+}
+.markdown .choose a:hover { border-color: var(--teal); transform: translateY(-2px); }
+.choose a span { display: block; font-weight: 400; color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+.choose a .pill { display: table; font-size: 0.7rem; font-weight: 700; color: var(--teal-ink); background: var(--teal-wash); border-radius: 999px; padding: 2px 8px; margin: 0 0 10px; }
+.markdown .doc-lead { font-size: 1.1rem; }
+@media (max-width: 860px) { .choose { grid-template-columns: 1fr; } }
+
+/* inline colour badges authored in the docs: readable in dark mode */
+html[data-theme="dark"] .markdown span[style*="#d60b0b"] { color: #ff9d9d !important; }
+html[data-theme="dark"] .markdown span[style*="f2f2f2"],
+html[data-theme="dark"] .markdown span[style*="f9f2f4"],
+html[data-theme="dark"] .markdown span[style*="e0e0e0"] { background-color: rgba(255, 255, 255, .08) !important; }
+html[data-theme="dark"] .markdown span[style*="1877F2"] { color: #7fb2ff !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
